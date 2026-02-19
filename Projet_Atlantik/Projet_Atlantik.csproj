@@ -95,14 +95,26 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
+    <Compile Include="Ajout_Port.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="Ajout_Port.Designer.cs">
+      <DependentUpon>Ajout_Port.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ajout_Secteur.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ajout_Secteur.Designer.cs">
+      <DependentUpon>Ajout_Secteur.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Ajout_Port.resx">
+      <DependentUpon>Ajout_Port.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ajout_Secteur.resx">
+      <DependentUpon>Ajout_Secteur.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
