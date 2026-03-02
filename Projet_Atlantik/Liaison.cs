@@ -9,28 +9,28 @@ namespace Projet_Atlantik
     internal class Liaison
     {
         private int noliaison;
-        private int noportDepart;
+        private string nomportDepart;
         private int nosecteur;
-        private int noportArrivee;
+        private string nomportArrivee;
         private double distance;
 
-        public Liaison(int noliaison, int noportDepart, int nosecteur, int noportArrivee, double distance)
+        public Liaison(int noliaison, string nomportDepart, int nosecteur, string nomportArrivee, double distance)
         {
             this.noliaison = noliaison;
-            this.noportDepart = noportDepart;
+            this.nomportDepart = nomportDepart;
             this.nosecteur = nosecteur;
-            this.noportArrivee = noportArrivee;
+            this.nomportArrivee = nomportArrivee;
             this.distance = distance;
         }
 
-        public int Getnoliaison()
+        public int GetNoliaison()
         {
             return noliaison;
         }
 
-        public int GetnoportDepart() 
+        public string GetnomportDepart() 
         { 
-            return noportDepart;
+            return nomportDepart;
         }
 
         public int Getnosecteur()
@@ -38,14 +38,19 @@ namespace Projet_Atlantik
             return nosecteur;
         }
 
-        public int GetnoportArrivee()
+        public string GetnomportArrivee()
         {
-            return noportArrivee;
+            return nomportArrivee;
         }
 
         public double Distance()
         {
             return distance;
+        }
+
+        public override string ToString() 
+        {
+            return nomportDepart + " - " + nomportArrivee;
         }
     }
 }

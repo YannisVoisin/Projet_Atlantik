@@ -30,12 +30,10 @@ namespace Projet_Atlantik
                 requête = "Select * from secteur;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 jeuEnr = maCde.ExecuteReader();
-                List<Secteur> lesSecteurs = new List<Secteur>();
                 while (jeuEnr.Read())
                 {
                     Secteur s = new Secteur((int)jeuEnr["nosecteur"], jeuEnr["nom"].ToString());
                     listBoxSecteurs.Items.Add(s);
-                    lesSecteurs.Add(s);
                 }
             }
             catch (MySqlException erreur)
@@ -49,18 +47,16 @@ namespace Projet_Atlantik
                     maCnx.Close();
                 }
             }
-            /*try
+            try
             {
                 maCnx.Open(); // on se connecte
                 requête = "Select * from periode;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 jeuEnr = maCde.ExecuteReader();
-                List<Periode> lesPeriodes = new List<Periode>();
                 while (jeuEnr.Read())
                 {
-                    Periode p = new Periode((int)jeuEnr["noperiode"], (DateTime)jeuEnr["datedebut"], (DateTime)jeuEnr["datefin"]);
+                    Periode p = new Periode((short)jeuEnr["noperiode"], (DateTime)jeuEnr["datedebut"], (DateTime)jeuEnr["datefin"]);
                     comboBoxPeriode.Items.Add(p);
-                    lesPeriodes.Add(p);
                 }
             }
             catch (MySqlException erreur)
@@ -73,24 +69,27 @@ namespace Projet_Atlantik
                 {
                     maCnx.Close();
                 }
-            }*/
+            }
             try
             {
                 maCnx.Open(); // on se connecte
                 Label lbl;
-                int i=0;
+                TextBox tbx;
+                int i = 2;
                 requête = "Select * from type;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 jeuEnr = maCde.ExecuteReader();
-                List<Type> lesTypes = new List<Type>();
                 while (jeuEnr.Read())
                 {
-                    Type t = new Type((int)jeuEnr["notype"], jeuEnr["lettrecategorie"].ToString(), jeuEnr["libelle"].ToString());
+                    Types t = new Types((short)jeuEnr["notype"], (string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
                     lbl = new Label();
                     lbl.Text = t.ToString();
-                    lbl.Location = new Point(2, i * 25);
+                    lbl.Location = new Point(15, i * 25);
+                    lbl.Size = new Size(116, 16);
                     groupBoxTarifs.Controls.Add(lbl);
-                    lesTypes.Add(t);
+                    tbx = new TextBox();
+                    tbx.Location = new Point(155, i * 25);
+                    groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
                 }
             }
@@ -106,31 +105,28 @@ namespace Projet_Atlantik
                 }
             }
         }
-
         private void listBoxSecteurs_SelectedIndexChanged(object sender, EventArgs e)
         {
             MySqlConnection maCnx; // ! déclaration avant le bloc Try
             MySqlDataReader jeuEnr = null;
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
             string requête;
-
+            comboBoxLiaison.Items.Clear();
             int nosecteur = ((Secteur)(listBoxSecteurs.SelectedItem)).GetId();
             try
             {
                 maCnx.Open(); // on se connecte
-
-                requête = "Select * from liaison where nosecteur = 3;";
+                requête = "select *, p1.nom as 'nomport_depart', p2.nom as 'nomport_arrivee' from liaison l inner join port p1 on (l.noport_depart = p1.noport) inner join port p2 on (l.noport_arrivee = p2.noport) where nosecteur = @nosecteur;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 maCde.Parameters.AddWithValue("@nosecteur", nosecteur);
                 jeuEnr = maCde.ExecuteReader();
                 List<Liaison> lesLiaisons = new List<Liaison>();
                 while (jeuEnr.Read())
                 {
-                    Liaison L = new Liaison((int)jeuEnr["noLiaison"], (int)jeuEnr["noport_depart"], (int)jeuEnr["nosecteur"], (int)jeuEnr["noport_arrivee"], (double)jeuEnr["distance"]);
+                    Liaison L = new Liaison((int)jeuEnr["noLiaison"], (string)jeuEnr["nomport_depart"], (int)jeuEnr["nosecteur"], (string)jeuEnr["nomport_arrivee"], (double)jeuEnr["distance"]);
                     comboBoxLiaison.Items.Add(L);
                     lesLiaisons.Add(L);
                 }
-
             }
             catch (MySqlException erreur)
             {
@@ -143,6 +139,39 @@ namespace Projet_Atlantik
                     maCnx.Close();
                 }
             }
+        }
+
+        private void buttonAjouter_Click(object sender, EventArgs e)
+        {
+            /*MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
+            {
+                int noperiode =((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
+                int noliaison =((Liaison)(comboBoxPeriode.SelectedItem)).GetNoLiaison();
+                maCnx.Open(); // on se connecte
+                requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@noperiode", noperiode);
+                maCde.Parameters.AddWithValue("@lettrecategorie", lettrecategorie);
+                maCde.Parameters.AddWithValue("@notype", notype);
+                maCde.Parameters.AddWithValue("@noliaison", noliaison);
+                maCde.Parameters.AddWithValue("@tarif", tarif);
+                maCde.ExecuteScalar();
+                MessageBox.Show("Ajout effectué");
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                {
+                    maCnx.Close();
+                }
+            }*/
         }
     }
 }

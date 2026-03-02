@@ -30,12 +30,10 @@ namespace Projet_Atlantik
                 requête = "Select * from secteur;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 jeuEnr = maCde.ExecuteReader();
-                List<Secteur> lesSecteurs = new List<Secteur>();
                 while (jeuEnr.Read())
                 {
-                    Secteur s = new Secteur((int)jeuEnr["nosecteur"], jeuEnr["nom"].ToString());
+                    Secteur s = new Secteur((int)jeuEnr["nosecteur"], (string)jeuEnr["nom"]);
                     listBoxSecteurs.Items.Add(s);
-                    lesSecteurs.Add(s);
                 }
             }
             catch (MySqlException erreur)
@@ -55,13 +53,11 @@ namespace Projet_Atlantik
                 requête = "Select * from port;";
                 var maCde = new MySqlCommand(requête, maCnx);
                 jeuEnr = maCde.ExecuteReader();
-                List<Port> lesPorts = new List<Port>();
                 while (jeuEnr.Read())
                 {
                     Port p = new Port((int)jeuEnr["noport"], jeuEnr["nom"].ToString());
                     comboBoxDepart.Items.Add(p);
                     comboBoxArrivee.Items.Add(p);
-                    lesPorts.Add(p);
                 }
             }
             catch (MySqlException erreur)

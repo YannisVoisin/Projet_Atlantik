@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace Projet_Atlantik
 {
-    internal class Type
+    internal class Types
     {
         private int noType;
         private string lettreCategorie;
         private string libelle;
 
-        public Type(int noType, string lettreCategorie, string libelle)
+        public Types(int noType, string lettreCategorie, string libelle)
         {
             this.noType = noType;
             this.lettreCategorie = lettreCategorie;
