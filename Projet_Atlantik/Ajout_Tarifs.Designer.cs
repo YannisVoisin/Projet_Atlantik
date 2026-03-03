@@ -36,8 +36,8 @@
             this.comboBoxPeriode = new System.Windows.Forms.ComboBox();
             this.buttonAjouter = new System.Windows.Forms.Button();
             this.groupBoxTarifs = new System.Windows.Forms.GroupBox();
-            this.labelCategorie = new System.Windows.Forms.Label();
             this.labelTarif = new System.Windows.Forms.Label();
+            this.labelCategorie = new System.Windows.Forms.Label();
             this.groupBoxTarifs.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -115,15 +115,6 @@
             this.groupBoxTarifs.TabStop = false;
             this.groupBoxTarifs.Text = "Tarifs par Catégorie-Type";
             // 
-            // labelCategorie
-            // 
-            this.labelCategorie.AutoSize = true;
-            this.labelCategorie.Location = new System.Drawing.Point(15, 25);
-            this.labelCategorie.Name = "labelCategorie";
-            this.labelCategorie.Size = new System.Drawing.Size(108, 16);
-            this.labelCategorie.TabIndex = 0;
-            this.labelCategorie.Text = "Catégorie - Type";
-            // 
             // labelTarif
             // 
             this.labelTarif.AutoSize = true;
@@ -132,6 +123,15 @@
             this.labelTarif.Size = new System.Drawing.Size(34, 16);
             this.labelTarif.TabIndex = 1;
             this.labelTarif.Text = "Tarif";
+            // 
+            // labelCategorie
+            // 
+            this.labelCategorie.AutoSize = true;
+            this.labelCategorie.Location = new System.Drawing.Point(15, 25);
+            this.labelCategorie.Name = "labelCategorie";
+            this.labelCategorie.Size = new System.Drawing.Size(108, 16);
+            this.labelCategorie.TabIndex = 0;
+            this.labelCategorie.Text = "Catégorie - Type";
             // 
             // ajoutTarifs
             // 

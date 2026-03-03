@@ -24,6 +24,7 @@ namespace Projet_Atlantik
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
             try
             {
+                int nbLigneAffectées;
                 string port;
                 port = textBoxPort.Text;
                 string requête;
@@ -31,8 +32,8 @@ namespace Projet_Atlantik
                 requête = "Insert into port (NOM) values (@NOM);";
                 var maCde = new MySqlCommand(requête, maCnx);
                 maCde.Parameters.AddWithValue("@NOM", port);
-                maCde.ExecuteScalar();
-                MessageBox.Show("Ajout effectué");
+                nbLigneAffectées = maCde.ExecuteNonQuery();
+                MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
             }
             catch (MySqlException erreur)
             {

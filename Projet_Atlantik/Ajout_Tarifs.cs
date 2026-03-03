@@ -89,6 +89,8 @@ namespace Projet_Atlantik
                     groupBoxTarifs.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(155, i * 25);
+                    tbx.Name = "textBox";
+                    tbx.Tag = t.GetLettreCategorie() + " " + t.GetNoType().ToString();
                     groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
                 }
@@ -120,12 +122,10 @@ namespace Projet_Atlantik
                 var maCde = new MySqlCommand(requête, maCnx);
                 maCde.Parameters.AddWithValue("@nosecteur", nosecteur);
                 jeuEnr = maCde.ExecuteReader();
-                List<Liaison> lesLiaisons = new List<Liaison>();
                 while (jeuEnr.Read())
                 {
                     Liaison L = new Liaison((int)jeuEnr["noLiaison"], (string)jeuEnr["nomport_depart"], (int)jeuEnr["nosecteur"], (string)jeuEnr["nomport_arrivee"], (double)jeuEnr["distance"]);
                     comboBoxLiaison.Items.Add(L);
-                    lesLiaisons.Add(L);
                 }
             }
             catch (MySqlException erreur)
@@ -143,23 +143,37 @@ namespace Projet_Atlantik
 
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
-            /*MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
             string requête;
             try
             {
-                int noperiode =((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
-                int noliaison =((Liaison)(comboBoxPeriode.SelectedItem)).GetNoLiaison();
+                int noperiode = ((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
+                int noliaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoliaison();
+                int nbLigneAffectées = 0;
                 maCnx.Open(); // on se connecte
                 requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";
-                var maCde = new MySqlCommand(requête, maCnx);
-                maCde.Parameters.AddWithValue("@noperiode", noperiode);
-                maCde.Parameters.AddWithValue("@lettrecategorie", lettrecategorie);
-                maCde.Parameters.AddWithValue("@notype", notype);
-                maCde.Parameters.AddWithValue("@noliaison", noliaison);
-                maCde.Parameters.AddWithValue("@tarif", tarif);
-                maCde.ExecuteScalar();
-                MessageBox.Show("Ajout effectué");
+                foreach (Control c in groupBoxTarifs.Controls)
+                {
+                    if (c.Name == "textBox")
+                    {
+                        string type = c.Tag.ToString();
+                        string[] words = type.Split(' ');
+                        string noType = words[1];
+                        double tarif = double.Parse(c.Text);
+                        string lettreCategorie = words[0];
+                        var maCde = new MySqlCommand(requête, maCnx);
+                        maCde.Parameters.AddWithValue("@noperiode", noperiode);
+                        maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
+                        maCde.Parameters.AddWithValue("@notype", noType);
+                        maCde.Parameters.AddWithValue("@noliaison", noliaison);
+                        maCde.Parameters.AddWithValue("@tarif", tarif);
+                        nbLigneAffectées += 1;
+                        maCde.ExecuteNonQuery();
+                    }
+                }
+                
+                MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
             }
             catch (MySqlException erreur)
             {
@@ -171,7 +185,7 @@ namespace Projet_Atlantik
                 {
                     maCnx.Close();
                 }
-            }*/
+            }
         }
     }
 }
