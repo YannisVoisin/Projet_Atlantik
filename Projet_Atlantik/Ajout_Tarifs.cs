@@ -90,7 +90,7 @@ namespace Projet_Atlantik
                     tbx = new TextBox();
                     tbx.Location = new Point(155, i * 25);
                     tbx.Name = "textBox";
-                    tbx.Tag = t.GetLettreCategorie() + " " + t.GetNoType().ToString();
+                    tbx.Tag = t.GetLettreCategorie() + ";" + t.GetNoType().ToString();
                     groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
                 }
@@ -158,7 +158,7 @@ namespace Projet_Atlantik
                     if (c.Name == "textBox")
                     {
                         string type = c.Tag.ToString();
-                        string[] words = type.Split(' ');
+                        string[] words = type.Split(';');
                         string noType = words[1];
                         double tarif = double.Parse(c.Text);
                         string lettreCategorie = words[0];
