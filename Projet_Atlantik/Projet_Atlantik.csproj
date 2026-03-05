@@ -99,11 +99,23 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Ajouter_Bateau.cs">
+    <Compile Include="Aff_Traversees.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Ajouter_Bateau.Designer.cs">
-      <DependentUpon>Ajouter_Bateau.cs</DependentUpon>
+    <Compile Include="Aff_Traversees.Designer.cs">
+      <DependentUpon>Aff_Traversees.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ajout_Bateau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ajout_Bateau.Designer.cs">
+      <DependentUpon>Ajout_Bateau.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ajout_Traversée.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ajout_Traversée.Designer.cs">
+      <DependentUpon>Ajout_Traversée.cs</DependentUpon>
     </Compile>
     <Compile Include="Ajout_Liaison.cs">
       <SubType>Form</SubType>
@@ -130,8 +142,6 @@
       <DependentUpon>Ajout_Tarifs.cs</DependentUpon>
     </Compile>
     <Compile Include="Bateau.cs" />
-    <Compile Include="Categorie.cs" />
-    <Compile Include="Contenir.cs" />
     <Compile Include="Liaison.cs" />
     <Compile Include="Modifier_Bateau.cs">
       <SubType>Form</SubType>
@@ -145,8 +155,14 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Secteur.cs" />
     <Compile Include="Types.cs" />
-    <EmbeddedResource Include="Ajouter_Bateau.resx">
-      <DependentUpon>Ajouter_Bateau.cs</DependentUpon>
+    <EmbeddedResource Include="Aff_Traversees.resx">
+      <DependentUpon>Aff_Traversees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ajout_Bateau.resx">
+      <DependentUpon>Ajout_Bateau.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ajout_Traversée.resx">
+      <DependentUpon>Ajout_Traversée.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Ajout_Liaison.resx">
       <DependentUpon>Ajout_Liaison.cs</DependentUpon>

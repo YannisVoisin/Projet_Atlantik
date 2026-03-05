@@ -36,16 +36,15 @@ namespace Projet_Atlantik
                 jeuEnr = maCde.ExecuteReader();
                 while (jeuEnr.Read())
                 {
-                    Categorie c = new Categorie((string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
                     lbl = new Label();
-                    lbl.Text = c.ToString();
+                    lbl.Text = (string)jeuEnr["lettrecategorie"] + " (" + (string)jeuEnr["libelle"] + ") :";
                     lbl.Location = new Point(15, i * 35);
-                    lbl.Size = new Size(100, 16);
+                    lbl.AutoSize = true;
                     groupBoxBateau.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(115, i * 35);
                     tbx.Name = "textBox";
-                    tbx.Tag = c.GetLettreCategorie();
+                    tbx.Tag = (string)jeuEnr["lettrecategorie"];
                     groupBoxBateau.Controls.Add(tbx);
                     i += 1;
                 }
@@ -66,7 +65,6 @@ namespace Projet_Atlantik
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
             MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            MySqlDataReader jeuEnr = null;
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
             string requête;
             string nomBateau = textBoxBateau.Text;
@@ -78,31 +76,7 @@ namespace Projet_Atlantik
                 var maCde = new MySqlCommand(requête, maCnx);
                 maCde.Parameters.AddWithValue("@nom", nomBateau);
                 maCde.ExecuteNonQuery();
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
-            }
-            try
-            {
-                maCnx.Open(); // on se connecte
-                requête = "Select * from bateau where nom = @nom";
-                var maCde = new MySqlCommand(requête, maCnx);
-                maCde.Parameters.AddWithValue("@nom", nomBateau);
-                jeuEnr = maCde.ExecuteReader();
-                while (jeuEnr.Read())
-                {
-                    noBateau = (int)jeuEnr["nobateau"];
-
-                }
-                    
+                noBateau = int.Parse(maCde.LastInsertedId.ToString());
             }
             catch (MySqlException erreur)
             {

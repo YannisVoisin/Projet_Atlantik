@@ -69,17 +69,16 @@ namespace Projet_Atlantik
                 jeuEnr = maCde.ExecuteReader();
                 while (jeuEnr.Read())
                 {
-                    Contenir c = new Contenir((int)jeuEnr["capacitemax"], (int)jeuEnr["nobateau"], (string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
                     lbl = new Label();
-                    lbl.Text = c.ToString();
+                    lbl.Text = (string)jeuEnr["lettrecategorie"] + " (" + (string)jeuEnr["libelle"] + ") :";
                     lbl.Location = new Point(15, i * 35);
-                    lbl.Size = new Size(100, 16);
+                    lbl.AutoSize = true;
                     groupBoxBateau.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(115, i * 35);
                     tbx.Name = "textBox";
-                    tbx.Tag = c.GetLettreCategorie();
-                    tbx.Text = c.GetCapaciteMax().ToString();
+                    tbx.Tag = (string)jeuEnr["lettrecategorie"];
+                    tbx.Text = jeuEnr["capacitemax"].ToString();
                     groupBoxBateau.Controls.Add(tbx);
                     i += 1;
                 }

@@ -81,16 +81,15 @@ namespace Projet_Atlantik
                 jeuEnr = maCde.ExecuteReader();
                 while (jeuEnr.Read())
                 {
-                    Types t = new Types((short)jeuEnr["notype"], (string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
                     lbl = new Label();
-                    lbl.Text = t.ToString();
+                    lbl.Text = (string)jeuEnr["lettrecategorie"] + jeuEnr["notype"].ToString() + " - " + (string)jeuEnr["libelle"] + " :";
                     lbl.Location = new Point(15, i * 25);
-                    lbl.Size = new Size(116, 16);
+                    lbl.AutoSize = true;
                     groupBoxTarifs.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(155, i * 25);
                     tbx.Name = "textBox";
-                    tbx.Tag = t.GetLettreCategorie() + ";" + t.GetNoType().ToString();
+                    tbx.Tag = (string)jeuEnr["lettrecategorie"] + ";" + jeuEnr["notype"].ToString();
                     groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
                 }
@@ -149,7 +148,7 @@ namespace Projet_Atlantik
             try
             {
                 int noperiode = ((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
-                int noliaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoliaison();
+                int noliaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoLiaison();
                 int nbLigneAffectées = 0;
                 maCnx.Open(); // on se connecte
                 requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";

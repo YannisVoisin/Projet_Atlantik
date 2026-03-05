@@ -23,27 +23,27 @@ namespace Projet_Atlantik
             this.distance = distance;
         }
 
-        public int GetNoliaison()
+        public int GetNoLiaison()
         {
             return noliaison;
         }
 
-        public string GetnomportDepart() 
+        public string GetNomPortDepart() 
         { 
             return nomportDepart;
         }
 
-        public int Getnosecteur()
+        public int GetNoSecteur()
         {
             return nosecteur;
         }
 
-        public string GetnomportArrivee()
+        public string GetNomPortArrivee()
         {
             return nomportArrivee;
         }
 
-        public double Distance()
+        public double GetDistance()
         {
             return distance;
         }

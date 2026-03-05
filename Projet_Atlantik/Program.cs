@@ -16,7 +16,7 @@ namespace Projet_Atlantik
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new modBateau());
+            Application.Run(new ajoutTarifs());
         }
     }
 }
