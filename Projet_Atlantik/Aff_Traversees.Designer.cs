@@ -32,7 +32,7 @@
             this.labelLiaison = new System.Windows.Forms.Label();
             this.listBoxSecteurs = new System.Windows.Forms.ListBox();
             this.labelSecteur = new System.Windows.Forms.Label();
-            this.listView1 = new System.Windows.Forms.ListView();
+            this.listViewTraversees = new System.Windows.Forms.ListView();
             this.labelDate = new System.Windows.Forms.Label();
             this.dateJour = new System.Windows.Forms.DateTimePicker();
             this.buttonAffTraversees = new System.Windows.Forms.Button();
@@ -45,7 +45,6 @@
             this.comboBoxLiaison.Name = "comboBoxLiaison";
             this.comboBoxLiaison.Size = new System.Drawing.Size(137, 24);
             this.comboBoxLiaison.TabIndex = 12;
-            this.comboBoxLiaison.SelectedIndexChanged += new System.EventHandler(this.comboBoxLiaison_SelectedIndexChanged);
             // 
             // labelLiaison
             // 
@@ -64,6 +63,7 @@
             this.listBoxSecteurs.Name = "listBoxSecteurs";
             this.listBoxSecteurs.Size = new System.Drawing.Size(120, 228);
             this.listBoxSecteurs.TabIndex = 10;
+            this.listBoxSecteurs.SelectedIndexChanged += new System.EventHandler(this.listBoxSecteurs_SelectedIndexChanged);
             // 
             // labelSecteur
             // 
@@ -74,14 +74,14 @@
             this.labelSecteur.TabIndex = 9;
             this.labelSecteur.Text = "Secteurs :";
             // 
-            // listView1
+            // listViewTraversees
             // 
-            this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(192, 188);
-            this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(489, 227);
-            this.listView1.TabIndex = 13;
-            this.listView1.UseCompatibleStateImageBehavior = false;
+            this.listViewTraversees.HideSelection = false;
+            this.listViewTraversees.Location = new System.Drawing.Point(192, 188);
+            this.listViewTraversees.Name = "listViewTraversees";
+            this.listViewTraversees.Size = new System.Drawing.Size(489, 227);
+            this.listViewTraversees.TabIndex = 13;
+            this.listViewTraversees.UseCompatibleStateImageBehavior = false;
             // 
             // labelDate
             // 
@@ -108,6 +108,7 @@
             this.buttonAffTraversees.TabIndex = 16;
             this.buttonAffTraversees.Text = "Afficher les traversées";
             this.buttonAffTraversees.UseVisualStyleBackColor = true;
+            this.buttonAffTraversees.Click += new System.EventHandler(this.buttonAffTraversees_Click);
             // 
             // affTraversees
             // 
@@ -117,7 +118,7 @@
             this.Controls.Add(this.buttonAffTraversees);
             this.Controls.Add(this.dateJour);
             this.Controls.Add(this.labelDate);
-            this.Controls.Add(this.listView1);
+            this.Controls.Add(this.listViewTraversees);
             this.Controls.Add(this.comboBoxLiaison);
             this.Controls.Add(this.labelLiaison);
             this.Controls.Add(this.listBoxSecteurs);
@@ -137,7 +138,7 @@
         private System.Windows.Forms.Label labelLiaison;
         private System.Windows.Forms.ListBox listBoxSecteurs;
         private System.Windows.Forms.Label labelSecteur;
-        private System.Windows.Forms.ListView listView1;
+        private System.Windows.Forms.ListView listViewTraversees;
         private System.Windows.Forms.Label labelDate;
         private System.Windows.Forms.DateTimePicker dateJour;
         private System.Windows.Forms.Button buttonAffTraversees;
