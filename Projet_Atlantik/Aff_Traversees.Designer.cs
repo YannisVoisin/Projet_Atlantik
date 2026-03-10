@@ -77,16 +77,16 @@
             // listViewTraversees
             // 
             this.listViewTraversees.HideSelection = false;
-            this.listViewTraversees.Location = new System.Drawing.Point(192, 188);
+            this.listViewTraversees.Location = new System.Drawing.Point(186, 178);
             this.listViewTraversees.Name = "listViewTraversees";
-            this.listViewTraversees.Size = new System.Drawing.Size(489, 227);
+            this.listViewTraversees.Size = new System.Drawing.Size(571, 161);
             this.listViewTraversees.TabIndex = 13;
             this.listViewTraversees.UseCompatibleStateImageBehavior = false;
             // 
             // labelDate
             // 
             this.labelDate.AutoSize = true;
-            this.labelDate.Location = new System.Drawing.Point(292, 38);
+            this.labelDate.Location = new System.Drawing.Point(325, 38);
             this.labelDate.Name = "labelDate";
             this.labelDate.Size = new System.Drawing.Size(186, 16);
             this.labelDate.TabIndex = 14;
@@ -95,14 +95,14 @@
             // dateJour
             // 
             this.dateJour.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dateJour.Location = new System.Drawing.Point(499, 38);
+            this.dateJour.Location = new System.Drawing.Point(532, 38);
             this.dateJour.Name = "dateJour";
             this.dateJour.Size = new System.Drawing.Size(95, 22);
             this.dateJour.TabIndex = 15;
             // 
             // buttonAffTraversees
             // 
-            this.buttonAffTraversees.Location = new System.Drawing.Point(348, 111);
+            this.buttonAffTraversees.Location = new System.Drawing.Point(381, 111);
             this.buttonAffTraversees.Name = "buttonAffTraversees";
             this.buttonAffTraversees.Size = new System.Drawing.Size(168, 23);
             this.buttonAffTraversees.TabIndex = 16;
@@ -114,7 +114,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 427);
+            this.ClientSize = new System.Drawing.Size(801, 427);
             this.Controls.Add(this.buttonAffTraversees);
             this.Controls.Add(this.dateJour);
             this.Controls.Add(this.labelDate);

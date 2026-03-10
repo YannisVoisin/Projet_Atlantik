@@ -9,7 +9,7 @@ namespace Projet_Atlantik
     internal class Traversee
     {
         private int noTraversee;
-        private int heure;
+        private int hour;
         private int minute;
         private string nomBateau;
 
@@ -28,7 +28,7 @@ namespace Projet_Atlantik
 
         public int GetHeure()
         {
-            return heure;
+            return hour;
         }
 
         public int GetMinute()

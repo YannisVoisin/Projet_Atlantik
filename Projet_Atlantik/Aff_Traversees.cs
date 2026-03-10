@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using Mysqlx;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -85,6 +86,7 @@ namespace Projet_Atlantik
 
         private void buttonAffTraversees_Click(object sender, EventArgs e)
         {
+            listViewTraversees.Items.Clear();
             MySqlConnection maCnx; // ! déclaration avant le bloc Try
             MySqlDataReader jeuEnr = null;
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
@@ -94,11 +96,20 @@ namespace Projet_Atlantik
                 try
                 {
                     maCnx.Open(); // on se connecte
-                    requête = "select Sum(quantitereservee) As 'reservations' from traversee t Inner join reservation r on(t.notraversee = r.notraversee) Inner join enregistrer e on (r.noreservation = e.noreservation) where t.notraversee = 1 and lettrecategorie = 'A';";
+                    requête = "select Sum(quantitereservee) As 'reservations' from traversee t Inner join reservation r on(t.notraversee = r.notraversee) Inner join enregistrer e on (r.noreservation = e.noreservation) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
                     var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@notraversee", noTraversee);
+                    maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
                     jeuEnr = maCde.ExecuteReader();
-                    return (int)jeuEnr["reservations"];
-
+                    while (jeuEnr.Read())
+                    {
+                        if (jeuEnr["reservations"] == DBNull.Value)
+                        {
+                            return 0;
+                        }
+                        return Convert.ToInt32(jeuEnr["reservations"]);
+                    }
+                    return 0;
                 }
                 catch (MySqlException erreur)
                 {
@@ -113,17 +124,21 @@ namespace Projet_Atlantik
                     }
                 }
             }
-
             int GetCapaciteMax(int noTraversee, string lettreCategorie)
             {
                 try
                 {
                     maCnx.Open(); // on se connecte
-                    requête = "select * from contenir c Inner join bateau b on (c.nobateau = b.nobateau) Inner join traversee t on (b.nobateau = t.nobateau) where t.notraversee = 1 and lettrecategorie = 'a';";
+                    requête = "select * from contenir c Inner join bateau b on (c.nobateau = b.nobateau) Inner join traversee t on (b.nobateau = t.nobateau) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
                     var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@notraversee", noTraversee);
+                    maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
                     jeuEnr = maCde.ExecuteReader();
-                    return (int)jeuEnr["capacitemax"];
-
+                    while (jeuEnr.Read())
+                    {
+                        return (int)jeuEnr["capacitemax"];
+                    }
+                    return 0;
                 }
                 catch (MySqlException erreur)
                 {
@@ -138,7 +153,6 @@ namespace Projet_Atlantik
                     }
                 }
             }
-
             List <Categorie> GetLesCategories()
             {
                 try
@@ -169,17 +183,23 @@ namespace Projet_Atlantik
                     }
                 }
             }
-
-            Traversee GetLesTraverseesBateaux(int noliaison, DateTime dateTraversee)
+            List <Traversee> GetLesTraverseesBateaux(int noliaison, DateTime dateTraversee)
             {
                 try
                 {
                     maCnx.Open(); // on se connecte
-                    requête = "select t.notraversee, hour(t.dateheuredepart) as 'heures', minute(t.dateheuredepart) as 'minutes', b.nom from traversee t inner join bateau b on (t.nobateau = b.nobateau);";
+                    requête = "select date(dateheuredepart) As 'date' ,noliaison, t.notraversee, hour(t.dateheuredepart) as 'heures', minute(t.dateheuredepart) as 'minutes', b.nom from traversee t inner join bateau b on (t.nobateau = b.nobateau) where noliaison = @noliaison and date(dateheuredepart) = @date;";
                     var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@noliaison", noliaison);
+                    maCde.Parameters.AddWithValue("@date", dateTraversee);
                     jeuEnr = maCde.ExecuteReader();
-                    Traversee t = new Traversee((int)jeuEnr["t.notraverse"], (int)jeuEnr["heures"], (int)jeuEnr["minutes"], (string)jeuEnr["b.nom"]);
-                    return t;
+                    List <Traversee> lesTraversee = new List<Traversee>();
+                    while (jeuEnr.Read())
+                    {
+                        Traversee t = new Traversee((int)jeuEnr["notraversee"], Convert.ToInt32(jeuEnr["heures"]), Convert.ToInt32(jeuEnr["minutes"]), (string)jeuEnr["nom"]);
+                        lesTraversee.Add(t);
+                    }   
+                     return lesTraversee;
                 }
                 catch (MySqlException erreur)
                 {
@@ -194,13 +214,35 @@ namespace Projet_Atlantik
                     }
                 }
             }
-
+            int i = 0;
+            int j = 0;
             listViewTraversees.View = View.Details;
             listViewTraversees.GridLines = true;
-            GetLesTraverseesBateaux(((Liaison)comboBoxLiaison.SelectedItem).GetNoLiaison(), dateJour.Value);
+            listViewTraversees.Columns.Add("N°", 30);
+            listViewTraversees.Columns.Add("Heure", 50);
+            listViewTraversees.Columns.Add("Bateau", 70);
+            foreach (Categorie c in GetLesCategories())
+            {
+                listViewTraversees.Columns.Add(c.ToString(), 90);
+                i++;
+            }
+            var tabItem = new string[3+i];
+            ListViewItem unItem;
+            foreach (Traversee t in GetLesTraverseesBateaux(((Liaison)comboBoxLiaison.SelectedItem).GetNoLiaison(), DateTime.Parse(dateJour.Text)))
+            {
+                tabItem[j++] = t.GetNoTraversee().ToString();
+                tabItem[j++] = t.GetHeure().ToString() + ":" + t.GetMinute().ToString();
+                tabItem[j++] = t.GetNomBateau().ToString();
 
+                foreach (Categorie c in GetLesCategories())
+                {
+                    tabItem[j++] = (GetCapaciteMax(t.GetNoTraversee(), c.GetLettreCategorie()) - GetQuantiteEnregistree(t.GetNoTraversee(), c.GetLettreCategorie())).ToString();
+                }
+                unItem = new ListViewItem(tabItem); // Création ligne
+
+                listViewTraversees.Items.Add(unItem);
+                j = 0;
+            }
         }
-
-        
     }
 }

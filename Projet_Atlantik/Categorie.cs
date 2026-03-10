@@ -26,5 +26,10 @@ namespace Projet_Atlantik
         {
             return libelle;
         }
+
+        public override string ToString()
+        {
+            return lettreCategorie + " (" + libelle + ")";
+        }
     }
 }
