@@ -75,7 +75,6 @@ namespace Projet_Atlantik
                 ListViewItem unItem;
                 while (jeuEnr.Read())
                 {
-                    Reservation r = new Reservation((int)jeuEnr["noreservation"], ((string)jeuEnr["port1"] + (string)jeuEnr["port2"]), (int)jeuEnr["notraversee"], (DateTime)jeuEnr["dateheuredepart"]);
                     tabItem[0] = ((int)jeuEnr["noreservation"]).ToString();
                     tabItem[1] = (string)jeuEnr["port1"] + (string)jeuEnr["port2"];
                     tabItem[2] = ((int)jeuEnr["notraversee"]).ToString();

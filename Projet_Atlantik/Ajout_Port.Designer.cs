@@ -28,9 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.labelNomPort = new System.Windows.Forms.Label();
             this.textBoxPort = new System.Windows.Forms.TextBox();
             this.buttonAjoutPort = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // labelNomPort
@@ -59,6 +62,10 @@
             this.buttonAjoutPort.UseVisualStyleBackColor = true;
             this.buttonAjoutPort.Click += new System.EventHandler(this.buttonAjoutPort_Click);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // ajoutPort
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -69,6 +76,7 @@
             this.Controls.Add(this.labelNomPort);
             this.Name = "ajoutPort";
             this.Text = "Ajouter un port";
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -79,5 +87,6 @@
         private System.Windows.Forms.Label labelNomPort;
         private System.Windows.Forms.TextBox textBoxPort;
         private System.Windows.Forms.Button buttonAjoutPort;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

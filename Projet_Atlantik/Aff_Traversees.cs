@@ -84,136 +84,149 @@ namespace Projet_Atlantik
             }
         }
 
-        private void buttonAffTraversees_Click(object sender, EventArgs e)
+        private int GetQuantiteEnregistree(int noTraversee, string lettreCategorie)
         {
-            listViewTraversees.Items.Clear();
             MySqlConnection maCnx; // ! déclaration avant le bloc Try
             MySqlDataReader jeuEnr = null;
             maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
             string requête;
-            int GetQuantiteEnregistree(int noTraversee, string lettreCategorie)
+            try
             {
-                try
+                maCnx.Open(); // on se connecte
+                requête = "select Sum(quantitereservee) As 'reservations' from traversee t Inner join reservation r on(t.notraversee = r.notraversee) Inner join enregistrer e on (r.noreservation = e.noreservation) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@notraversee", noTraversee);
+                maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
+                jeuEnr = maCde.ExecuteReader();
+                while (jeuEnr.Read())
                 {
-                    maCnx.Open(); // on se connecte
-                    requête = "select Sum(quantitereservee) As 'reservations' from traversee t Inner join reservation r on(t.notraversee = r.notraversee) Inner join enregistrer e on (r.noreservation = e.noreservation) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
-                    var maCde = new MySqlCommand(requête, maCnx);
-                    maCde.Parameters.AddWithValue("@notraversee", noTraversee);
-                    maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
-                    jeuEnr = maCde.ExecuteReader();
-                    while (jeuEnr.Read())
+                    if (jeuEnr["reservations"] == DBNull.Value)
                     {
-                        if (jeuEnr["reservations"] == DBNull.Value)
-                        {
-                            return 0;
-                        }
-                        return Convert.ToInt32(jeuEnr["reservations"]);
+                        return 0;
                     }
-                    return 0;
+                    return Convert.ToInt32(jeuEnr["reservations"]);
                 }
-                catch (MySqlException erreur)
+                return 0;
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+                return 0;
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
                 {
-                    MessageBox.Show("Erreur " + erreur.ToString());
-                    return 0;
-                }
-                finally
-                {
-                    if (maCnx is object & maCnx.State == ConnectionState.Open)
-                    {
-                        maCnx.Close();
-                    }
+                    maCnx.Close();
                 }
             }
-            int GetCapaciteMax(int noTraversee, string lettreCategorie)
+        }
+        private int GetCapaciteMax(int noTraversee, string lettreCategorie)
+        {
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlDataReader jeuEnr = null;
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
             {
-                try
+                maCnx.Open(); // on se connecte
+                requête = "select * from contenir c Inner join bateau b on (c.nobateau = b.nobateau) Inner join traversee t on (b.nobateau = t.nobateau) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@notraversee", noTraversee);
+                maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
+                jeuEnr = maCde.ExecuteReader();
+                while (jeuEnr.Read())
                 {
-                    maCnx.Open(); // on se connecte
-                    requête = "select * from contenir c Inner join bateau b on (c.nobateau = b.nobateau) Inner join traversee t on (b.nobateau = t.nobateau) where t.notraversee = @notraversee and lettrecategorie = @lettrecategorie;";
-                    var maCde = new MySqlCommand(requête, maCnx);
-                    maCde.Parameters.AddWithValue("@notraversee", noTraversee);
-                    maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
-                    jeuEnr = maCde.ExecuteReader();
-                    while (jeuEnr.Read())
-                    {
-                        return (int)jeuEnr["capacitemax"];
-                    }
-                    return 0;
+                    return (int)jeuEnr["capacitemax"];
                 }
-                catch (MySqlException erreur)
+                return 0;
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+                return 0;
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
                 {
-                    MessageBox.Show("Erreur " + erreur.ToString());
-                    return 0;
-                }
-                finally
-                {
-                    if (maCnx is object & maCnx.State == ConnectionState.Open)
-                    {
-                        maCnx.Close();
-                    }
+                    maCnx.Close();
                 }
             }
-            List <Categorie> GetLesCategories()
+        }
+        private List<Categorie> GetLesCategories()
+        {
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlDataReader jeuEnr = null;
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
             {
-                try
+                maCnx.Open(); // on se connecte
+                requête = "select * from categorie;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde.ExecuteReader();
+                List<Categorie> lesCategories = new List<Categorie>();
+                while (jeuEnr.Read())
                 {
-                    maCnx.Open(); // on se connecte
-                    requête = "select * from categorie;";
-                    var maCde = new MySqlCommand(requête, maCnx);
-                    jeuEnr = maCde.ExecuteReader();
-                    List<Categorie> lesCategories = new List<Categorie>();
-                    while (jeuEnr.Read())
-                    {
-                        Categorie c = new Categorie((string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
-                        lesCategories.Add(c);
-                    }
-                    return lesCategories;
+                    Categorie c = new Categorie((string)jeuEnr["lettrecategorie"], (string)jeuEnr["libelle"]);
+                    lesCategories.Add(c);
+                }
+                return lesCategories;
 
-                }
-                catch (MySqlException erreur)
-                {
-                    MessageBox.Show("Erreur " + erreur.ToString());
-                    return null;
-                }
-                finally
-                {
-                    if (maCnx is object & maCnx.State == ConnectionState.Open)
-                    {
-                        maCnx.Close();
-                    }
-                }
             }
-            List <Traversee> GetLesTraverseesBateaux(int noliaison, DateTime dateTraversee)
+            catch (MySqlException erreur)
             {
-                try
+                MessageBox.Show("Erreur " + erreur.ToString());
+                return null;
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
                 {
-                    maCnx.Open(); // on se connecte
-                    requête = "select date(dateheuredepart) As 'date' ,noliaison, t.notraversee, hour(t.dateheuredepart) as 'heures', minute(t.dateheuredepart) as 'minutes', b.nom from traversee t inner join bateau b on (t.nobateau = b.nobateau) where noliaison = @noliaison and date(dateheuredepart) = @date;";
-                    var maCde = new MySqlCommand(requête, maCnx);
-                    maCde.Parameters.AddWithValue("@noliaison", noliaison);
-                    maCde.Parameters.AddWithValue("@date", dateTraversee);
-                    jeuEnr = maCde.ExecuteReader();
-                    List <Traversee> lesTraversee = new List<Traversee>();
-                    while (jeuEnr.Read())
-                    {
-                        Traversee t = new Traversee((int)jeuEnr["notraversee"], Convert.ToInt32(jeuEnr["heures"]), Convert.ToInt32(jeuEnr["minutes"]), (string)jeuEnr["nom"]);
-                        lesTraversee.Add(t);
-                    }   
-                     return lesTraversee;
-                }
-                catch (MySqlException erreur)
-                {
-                    MessageBox.Show("Erreur " + erreur.ToString());
-                    return null;
-                }
-                finally
-                {
-                    if (maCnx is object & maCnx.State == ConnectionState.Open)
-                    {
-                        maCnx.Close();
-                    }
+                    maCnx.Close();
                 }
             }
+        }
+        private List<Traversee> GetLesTraverseesBateaux(int noliaison, DateTime dateTraversee)
+        {
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlDataReader jeuEnr = null;
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
+            {
+                maCnx.Open(); // on se connecte
+                requête = "select date(dateheuredepart) As 'date' ,noliaison, t.notraversee, hour(t.dateheuredepart) as 'heures', minute(t.dateheuredepart) as 'minutes', b.nom from traversee t inner join bateau b on (t.nobateau = b.nobateau) where noliaison = @noliaison and date(dateheuredepart) = @date;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@noliaison", noliaison);
+                maCde.Parameters.AddWithValue("@date", dateTraversee);
+                jeuEnr = maCde.ExecuteReader();
+                List<Traversee> lesTraversee = new List<Traversee>();
+                while (jeuEnr.Read())
+                {
+                    Traversee t = new Traversee((int)jeuEnr["notraversee"], Convert.ToInt32(jeuEnr["heures"]), Convert.ToInt32(jeuEnr["minutes"]), (string)jeuEnr["nom"]);
+                    lesTraversee.Add(t);
+                }
+                return lesTraversee;
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+                return null;
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                {
+                    maCnx.Close();
+                }
+            }
+        }
+
+        private void buttonAffTraversees_Click(object sender, EventArgs e)
+        {
+            listViewTraversees.Items.Clear();
             int i = 0;
             int j = 0;
             listViewTraversees.View = View.Details;

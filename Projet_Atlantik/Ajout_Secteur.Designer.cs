@@ -28,9 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.labelNomSecteur = new System.Windows.Forms.Label();
             this.textBoxSecteur = new System.Windows.Forms.TextBox();
             this.buttonAjoutSecteur = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // labelNomSecteur
@@ -59,6 +62,10 @@
             this.buttonAjoutSecteur.UseVisualStyleBackColor = true;
             this.buttonAjoutSecteur.Click += new System.EventHandler(this.buttonAjoutSecteur_Click);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // ajoutSecteur
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -69,6 +76,7 @@
             this.Controls.Add(this.labelNomSecteur);
             this.Name = "ajoutSecteur";
             this.Text = "Ajouter un secteur";
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -79,6 +87,7 @@
         private System.Windows.Forms.Label labelNomSecteur;
         private System.Windows.Forms.TextBox textBoxSecteur;
         private System.Windows.Forms.Button buttonAjoutSecteur;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }
 

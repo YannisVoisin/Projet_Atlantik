@@ -1,0 +1,93 @@
+﻿using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Projet_Atlantik
+{
+    public partial class modSite : Form
+    {
+        public modSite()
+        {
+            InitializeComponent();
+        }
+
+        private void modSite_Load(object sender, EventArgs e)
+        {
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlDataReader jeuEnr = null;
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
+            {
+                maCnx.Open(); // on se connecte
+                requête = "Select * from parametres;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde.ExecuteReader();
+                while (jeuEnr.Read())
+                {
+                    textBoxSite.Text = jeuEnr["site_pb"].ToString();
+                    textBoxRang.Text = jeuEnr["rang_pb"].ToString();
+                    textBoxIdentifiant.Text = jeuEnr["identifiant_pb"].ToString();
+                    textBoxHMAC.Text = jeuEnr["clehmac_pb"].ToString();
+                    checkBoxProduction.Checked = (bool)jeuEnr["enproduction"];
+                    textBoxMel.Text = jeuEnr["melsite"].ToString();
+                }
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                {
+                    maCnx.Close();
+                }
+            }
+        }
+
+        private void buttonModifier_Click(object sender, EventArgs e)
+        {
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
+            {
+                int site_pb = int.Parse(textBoxSite.Text);
+                int rang_pb = int.Parse(textBoxRang.Text);
+                string identifiant_pb = textBoxIdentifiant.Text;
+                string clehmac_pb = textBoxHMAC.Text;
+                bool enproduction = checkBoxProduction.Checked;
+                string melsite = textBoxMel.Text;
+                maCnx.Open(); // on se connecte
+                requête = "Update parametres set site_pb = @site_pb, rang_pb = @rang_pb, identifiant_pb = @identifiant_pb, clehmac_pb = @clehmac_pb, enproduction = @enproduction, melsite = @melsite where identifiant_pb = @identifiant_pb ;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@site_pb", site_pb);
+                maCde.Parameters.AddWithValue("@rang_pb", rang_pb);
+                maCde.Parameters.AddWithValue("@identifiant_pb", identifiant_pb);
+                maCde.Parameters.AddWithValue("@clehmac_pb", clehmac_pb);
+                maCde.Parameters.AddWithValue("@enproduction", enproduction);
+                maCde.Parameters.AddWithValue("@melsite", melsite);
+                maCde.ExecuteNonQuery();
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                {
+                    maCnx.Close();
+                }
+            }
+        }
+    }
+}
