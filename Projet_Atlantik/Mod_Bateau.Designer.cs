@@ -28,10 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.buttonModifier = new System.Windows.Forms.Button();
             this.groupBoxBateau = new System.Windows.Forms.GroupBox();
             this.labelBateau = new System.Windows.Forms.Label();
             this.comboBoxBateau = new System.Windows.Forms.ComboBox();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // buttonModifier
@@ -71,6 +74,10 @@
             this.comboBoxBateau.TabIndex = 8;
             this.comboBoxBateau.SelectedIndexChanged += new System.EventHandler(this.comboBoxBateau_SelectedIndexChanged);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // modBateau
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -83,6 +90,7 @@
             this.Name = "modBateau";
             this.Text = "Modifier un bateau";
             this.Load += new System.EventHandler(this.modBateau_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -94,5 +102,6 @@
         private System.Windows.Forms.GroupBox groupBoxBateau;
         private System.Windows.Forms.Label labelBateau;
         private System.Windows.Forms.ComboBox comboBoxBateau;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

@@ -28,10 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.labelBateau = new System.Windows.Forms.Label();
             this.textBoxBateau = new System.Windows.Forms.TextBox();
             this.groupBoxBateau = new System.Windows.Forms.GroupBox();
             this.buttonAjouter = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // labelBateau
@@ -69,6 +72,10 @@
             this.buttonAjouter.UseVisualStyleBackColor = true;
             this.buttonAjouter.Click += new System.EventHandler(this.buttonAjouter_Click);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // ajoutBateau
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -81,6 +88,7 @@
             this.Name = "ajoutBateau";
             this.Text = "Ajouter un bateau";
             this.Load += new System.EventHandler(this.ajoutBateau_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -92,5 +100,6 @@
         private System.Windows.Forms.TextBox textBoxBateau;
         private System.Windows.Forms.GroupBox groupBoxBateau;
         private System.Windows.Forms.Button buttonAjouter;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

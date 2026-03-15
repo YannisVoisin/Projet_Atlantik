@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.listBoxSecteurs = new System.Windows.Forms.ListBox();
             this.labelSecteur = new System.Windows.Forms.Label();
             this.labelLiaison = new System.Windows.Forms.Label();
@@ -38,7 +39,9 @@
             this.groupBoxTarifs = new System.Windows.Forms.GroupBox();
             this.labelTarif = new System.Windows.Forms.Label();
             this.labelCategorie = new System.Windows.Forms.Label();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.groupBoxTarifs.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // listBoxSecteurs
@@ -133,6 +136,10 @@
             this.labelCategorie.TabIndex = 0;
             this.labelCategorie.Text = "Catégorie - Type";
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // ajoutTarifs
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -151,6 +158,7 @@
             this.Load += new System.EventHandler(this.AjoutTarifs_Load);
             this.groupBoxTarifs.ResumeLayout(false);
             this.groupBoxTarifs.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -168,5 +176,6 @@
         private System.Windows.Forms.GroupBox groupBoxTarifs;
         private System.Windows.Forms.Label labelCategorie;
         private System.Windows.Forms.Label labelTarif;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

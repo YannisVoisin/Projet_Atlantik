@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -142,48 +143,67 @@ namespace Projet_Atlantik
 
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
-            MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-            string requête;
-            try
+            bool error = false;
+            var objetRegEx = new Regex("^[0-9]*$");
+            foreach (Control c in groupBoxTarifs.Controls)
             {
-                int noperiode = ((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
-                int noliaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoLiaison();
-                int nbLigneAffectées = 0;
-                maCnx.Open(); // on se connecte
-                requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";
-                foreach (Control c in groupBoxTarifs.Controls)
+                var résultatTest = objetRegEx.Match(c.Text);
+                if (c.Name == "textBox" && (!résultatTest.Success || c.Text == ""))
                 {
-                    if (c.Name == "textBox")
+                    errorProvider.SetError(c, "Champ invalide");
+                    error = true;
+                }
+            }
+            if (error == false && comboBoxLiaison.SelectedItem != null && comboBoxPeriode.SelectedItem != null)
+            {
+                errorProvider.Clear();
+                MySqlConnection maCnx; // ! déclaration avant le bloc Try
+                maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+                string requête;
+                try
+                {
+                    int noperiode = ((Periode)(comboBoxPeriode.SelectedItem)).GetNoPeriode();
+                    int noliaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoLiaison();
+                    int nbLigneAffectées = 0;
+                    maCnx.Open(); // on se connecte
+                    requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";
+                    foreach (Control c in groupBoxTarifs.Controls)
                     {
-                        string type = c.Tag.ToString();
-                        string[] words = type.Split(';');
-                        string noType = words[1];
-                        double tarif = double.Parse(c.Text);
-                        string lettreCategorie = words[0];
-                        var maCde = new MySqlCommand(requête, maCnx);
-                        maCde.Parameters.AddWithValue("@noperiode", noperiode);
-                        maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
-                        maCde.Parameters.AddWithValue("@notype", noType);
-                        maCde.Parameters.AddWithValue("@noliaison", noliaison);
-                        maCde.Parameters.AddWithValue("@tarif", tarif);
-                        nbLigneAffectées += 1;
-                        maCde.ExecuteNonQuery();
+                        if (c.Name == "textBox")
+                        {
+                            string type = c.Tag.ToString();
+                            string[] words = type.Split(';');
+                            string noType = words[1];
+                            double tarif = double.Parse(c.Text);
+                            string lettreCategorie = words[0];
+                            var maCde = new MySqlCommand(requête, maCnx);
+                            maCde.Parameters.AddWithValue("@noperiode", noperiode);
+                            maCde.Parameters.AddWithValue("@lettrecategorie", lettreCategorie);
+                            maCde.Parameters.AddWithValue("@notype", noType);
+                            maCde.Parameters.AddWithValue("@noliaison", noliaison);
+                            maCde.Parameters.AddWithValue("@tarif", tarif);
+                            nbLigneAffectées += 1;
+                            maCde.ExecuteNonQuery();
+                        }
+                    }
+
+                    MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
+                }
+                catch (MySqlException erreur)
+                {
+                    MessageBox.Show("Erreur " + erreur.ToString());
+                }
+                finally
+                {
+                    if (maCnx is object & maCnx.State == ConnectionState.Open)
+                    {
+                        maCnx.Close();
                     }
                 }
-                
-                MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
             }
-            catch (MySqlException erreur)
+            else
             {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
+                MessageBox.Show("Tous les champs n'ont pas été remplies");
             }
         }
     }

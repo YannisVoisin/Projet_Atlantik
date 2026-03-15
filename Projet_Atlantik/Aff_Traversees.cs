@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -226,35 +227,44 @@ namespace Projet_Atlantik
 
         private void buttonAffTraversees_Click(object sender, EventArgs e)
         {
-            listViewTraversees.Items.Clear();
-            int i = 0;
-            int j = 0;
-            listViewTraversees.View = View.Details;
-            listViewTraversees.GridLines = true;
-            listViewTraversees.Columns.Add("N°", 30);
-            listViewTraversees.Columns.Add("Heure", 50);
-            listViewTraversees.Columns.Add("Bateau", 70);
-            foreach (Categorie c in GetLesCategories())
+            var objetRegEx = new Regex("^[0-9-/]*$");
+            var résultatTest = objetRegEx.Match(dateJour.Text);
+            if (comboBoxLiaison.SelectedItem != null && résultatTest.Success)
             {
-                listViewTraversees.Columns.Add(c.ToString(), 90);
-                i++;
-            }
-            var tabItem = new string[3+i];
-            ListViewItem unItem;
-            foreach (Traversee t in GetLesTraverseesBateaux(((Liaison)comboBoxLiaison.SelectedItem).GetNoLiaison(), DateTime.Parse(dateJour.Text)))
-            {
-                tabItem[j++] = t.GetNoTraversee().ToString();
-                tabItem[j++] = t.GetHeure().ToString() + ":" + t.GetMinute().ToString();
-                tabItem[j++] = t.GetNomBateau().ToString();
-
+                listViewTraversees.Items.Clear();
+                int i = 0;
+                int j = 0;
+                listViewTraversees.View = View.Details;
+                listViewTraversees.GridLines = true;
+                listViewTraversees.Columns.Add("N°", 30);
+                listViewTraversees.Columns.Add("Heure", 50);
+                listViewTraversees.Columns.Add("Bateau", 70);
                 foreach (Categorie c in GetLesCategories())
                 {
-                    tabItem[j++] = (GetCapaciteMax(t.GetNoTraversee(), c.GetLettreCategorie()) - GetQuantiteEnregistree(t.GetNoTraversee(), c.GetLettreCategorie())).ToString();
+                    listViewTraversees.Columns.Add(c.ToString(), 90);
+                    i++;
                 }
-                unItem = new ListViewItem(tabItem); // Création ligne
+                var tabItem = new string[3 + i];
+                ListViewItem unItem;
+                foreach (Traversee t in GetLesTraverseesBateaux(((Liaison)comboBoxLiaison.SelectedItem).GetNoLiaison(), DateTime.Parse(dateJour.Text)))
+                {
+                    tabItem[j++] = t.GetNoTraversee().ToString();
+                    tabItem[j++] = t.GetHeure().ToString() + ":" + t.GetMinute().ToString();
+                    tabItem[j++] = t.GetNomBateau().ToString();
 
-                listViewTraversees.Items.Add(unItem);
-                j = 0;
+                    foreach (Categorie c in GetLesCategories())
+                    {
+                        tabItem[j++] = (GetCapaciteMax(t.GetNoTraversee(), c.GetLettreCategorie()) - GetQuantiteEnregistree(t.GetNoTraversee(), c.GetLettreCategorie())).ToString();
+                    }
+                    unItem = new ListViewItem(tabItem); // Création ligne
+
+                    listViewTraversees.Items.Add(unItem);
+                    j = 0;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
             }
         }
     }

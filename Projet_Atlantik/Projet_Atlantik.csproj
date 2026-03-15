@@ -157,11 +157,11 @@
     <Compile Include="Menu.Designer.cs">
       <DependentUpon>Menu.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modifier_Bateau.cs">
+    <Compile Include="Mod_Bateau.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modifier_Bateau.Designer.cs">
-      <DependentUpon>Modifier_Bateau.cs</DependentUpon>
+    <Compile Include="Mod_Bateau.Designer.cs">
+      <DependentUpon>Mod_Bateau.cs</DependentUpon>
     </Compile>
     <Compile Include="Mod_Site.cs">
       <SubType>Form</SubType>
@@ -203,8 +203,8 @@
     <EmbeddedResource Include="Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Modifier_Bateau.resx">
-      <DependentUpon>Modifier_Bateau.cs</DependentUpon>
+    <EmbeddedResource Include="Mod_Bateau.resx">
+      <DependentUpon>Mod_Bateau.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Mod_Site.resx">
       <DependentUpon>Mod_Site.cs</DependentUpon>

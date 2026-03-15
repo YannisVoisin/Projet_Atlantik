@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.labelSecteur = new System.Windows.Forms.Label();
             this.labelDepart = new System.Windows.Forms.Label();
             this.labelArrivee = new System.Windows.Forms.Label();
@@ -37,6 +38,8 @@
             this.comboBoxArrivee = new System.Windows.Forms.ComboBox();
             this.textBoxDistance = new System.Windows.Forms.TextBox();
             this.buttonAjoutLiaison = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // labelSecteur
@@ -117,6 +120,10 @@
             this.buttonAjoutLiaison.UseVisualStyleBackColor = true;
             this.buttonAjoutLiaison.Click += new System.EventHandler(this.buttonAjoutLiaison_Click);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // ajoutLiaison
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -134,6 +141,7 @@
             this.Name = "ajoutLiaison";
             this.Text = "Ajouter une liaison";
             this.Load += new System.EventHandler(this.ajoutLiaison_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -150,5 +158,6 @@
         private System.Windows.Forms.ComboBox comboBoxArrivee;
         private System.Windows.Forms.TextBox textBoxDistance;
         private System.Windows.Forms.Button buttonAjoutLiaison;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }
