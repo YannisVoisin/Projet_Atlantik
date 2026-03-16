@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using Mysqlx;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -55,38 +57,65 @@ namespace Projet_Atlantik
 
         private void buttonModifier_Click(object sender, EventArgs e)
         {
-            MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-            string requête;
-            try
+            bool error = false;
+            var objetRegEx = new Regex("^[0-9]*$");
+            var objetRegEx2 = new Regex("^[a-zA-Z-0-9]*$");
+            foreach (Control c in groupBoxSite.Controls)
             {
-                int site_pb = int.Parse(textBoxSite.Text);
-                int rang_pb = int.Parse(textBoxRang.Text);
-                string identifiant_pb = textBoxIdentifiant.Text;
-                string clehmac_pb = textBoxHMAC.Text;
-                bool enproduction = checkBoxProduction.Checked;
-                string melsite = textBoxMel.Text;
-                maCnx.Open(); // on se connecte
-                requête = "Update parametres set site_pb = @site_pb, rang_pb = @rang_pb, identifiant_pb = @identifiant_pb, clehmac_pb = @clehmac_pb, enproduction = @enproduction, melsite = @melsite where identifiant_pb = @identifiant_pb ;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                maCde.Parameters.AddWithValue("@site_pb", site_pb);
-                maCde.Parameters.AddWithValue("@rang_pb", rang_pb);
-                maCde.Parameters.AddWithValue("@identifiant_pb", identifiant_pb);
-                maCde.Parameters.AddWithValue("@clehmac_pb", clehmac_pb);
-                maCde.Parameters.AddWithValue("@enproduction", enproduction);
-                maCde.Parameters.AddWithValue("@melsite", melsite);
-                maCde.ExecuteNonQuery();
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                var résultatTest = objetRegEx.Match(c.Text);
+                var résultatTestHMAC = objetRegEx2.Match(c.Text);
+                if (c.Name == "textBoxHMAC" && c is TextBox && (!résultatTestHMAC.Success || c.Text == ""))
                 {
-                    maCnx.Close();
+                    errorProvider.SetError(c, "Champ invalide");
+                    error = true;
                 }
+                else if (c.Name != "textBoxHMAC" && c is TextBox && (!résultatTest.Success || c.Text == ""))
+                {
+                    errorProvider.SetError(c, "Champ invalide");
+                    error = true;
+                }
+            }
+            var résultatTestMel = objetRegEx2.Match(textBoxMel.Text);
+            if (error == false && résultatTestMel.Success) 
+            {
+                MySqlConnection maCnx; // ! déclaration avant le bloc Try
+                maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+                string requête;
+                try
+                {
+                    int site_pb = int.Parse(textBoxSite.Text);
+                    int rang_pb = int.Parse(textBoxRang.Text);
+                    string identifiant_pb = textBoxIdentifiant.Text;
+                    string clehmac_pb = textBoxHMAC.Text;
+                    bool enproduction = checkBoxProduction.Checked;
+                    string melsite = textBoxMel.Text;
+                    maCnx.Open(); // on se connecte
+                    requête = "Update parametres set site_pb = @site_pb, rang_pb = @rang_pb, identifiant_pb = @identifiant_pb, clehmac_pb = @clehmac_pb, enproduction = @enproduction, melsite = @melsite where identifiant_pb = @identifiant_pb ;";
+                    var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@site_pb", site_pb);
+                    maCde.Parameters.AddWithValue("@rang_pb", rang_pb);
+                    maCde.Parameters.AddWithValue("@identifiant_pb", identifiant_pb);
+                    maCde.Parameters.AddWithValue("@clehmac_pb", clehmac_pb);
+                    maCde.Parameters.AddWithValue("@enproduction", enproduction);
+                    maCde.Parameters.AddWithValue("@melsite", melsite);
+                    maCde.ExecuteNonQuery();
+                    MessageBox.Show("Modification du site effectuer");
+                }
+                catch (MySqlException erreur)
+                {
+                    MessageBox.Show("Erreur " + erreur.ToString());
+                }
+                finally
+                {
+                    if (maCnx is object & maCnx.State == ConnectionState.Open)
+                    {
+                        maCnx.Close();
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Tous les champs ne sont pas corrects.");
             }
         }
     }

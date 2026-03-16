@@ -100,70 +100,73 @@ namespace Projet_Atlantik
 
         private void listViewReservation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            MySqlDataReader jeuEnr = null;
-            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-            string requête;
-            try
+            if (int.Parse(listViewReservation.SelectedItems[0].SubItems[0].Text) != 0) 
             {
-                int noReservation = int.Parse(listViewReservation.SelectedItems[0].SubItems[0].Text);
-                maCnx.Open(); // on se connecte
-                Label lbl1;
-                Label lbl2;
-                int i = 1;
-                requête = "select * from enregistrer e inner join type t on (e.notype = t.notype) inner join reservation r on (e.noreservation = r.noreservation) where e.notype = t.notype and e.lettrecategorie = t.lettrecategorie and e.noreservation = @noreservation;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                maCde.Parameters.AddWithValue("@noreservation", noReservation);
-                jeuEnr = maCde.ExecuteReader();
-                while (jeuEnr.Read())
+                MySqlConnection maCnx; // ! déclaration avant le bloc Try
+                MySqlDataReader jeuEnr = null;
+                maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+                string requête;
+                try
                 {
-                    lbl1 = new Label();
-                    lbl1.Text = (string)jeuEnr["libelle"] + " :";
-                    lbl1.Location = new Point(15, i * 25);
-                    lbl1.AutoSize = true;
-                    groupBoxReservation.Controls.Add(lbl1);
-                    lbl2 = new Label();
-                    lbl2.Text = jeuEnr["quantitereservee"].ToString();
-                    lbl2.Location = new Point(155, i * 25);
-                    lbl2.AutoSize = true;
-                    groupBoxReservation.Controls.Add(lbl2);
-                    i += 1;
-                }
-                Label lbl3;
-                Label lbl4;
-                lbl3 = new Label();
-                lbl3.Text = "Montant Totale :";
-                lbl3.Location = new Point(15, i * 25);
-                lbl3.AutoSize = true;
-                lbl4 = new Label();
-                lbl4.Text = "Mode de règlement :";
-                lbl4.Location = new Point(15, (i+1) * 25);
-                lbl4.AutoSize = true;
-                Label lbl5;
-                Label lbl6;
-                lbl5 = new Label();
-                lbl5.Text = jeuEnr["montanttotal"].ToString();
-                lbl5.Location = new Point(155, i * 25);
-                lbl5.AutoSize = true;
-                lbl6 = new Label();
-                lbl6.Text = jeuEnr["modereglement"].ToString();
-                lbl6.Location = new Point(155, (i+1) * 25);
-                lbl6.AutoSize = true;
-                groupBoxReservation.Controls.Add(lbl3);
-                groupBoxReservation.Controls.Add(lbl4);
-                groupBoxReservation.Controls.Add(lbl5);
-                groupBoxReservation.Controls.Add(lbl6);
+                    int noReservation = int.Parse(listViewReservation.SelectedItems[0].SubItems[0].Text);
+                    maCnx.Open(); // on se connecte
+                    Label lbl1;
+                    Label lbl2;
+                    int i = 1;
+                    requête = "select * from enregistrer e inner join type t on (e.notype = t.notype) inner join reservation r on (e.noreservation = r.noreservation) where e.notype = t.notype and e.lettrecategorie = t.lettrecategorie and e.noreservation = @noreservation;";
+                    var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@noreservation", noReservation);
+                    jeuEnr = maCde.ExecuteReader();
+                    while (jeuEnr.Read())
+                    {
+                        lbl1 = new Label();
+                        lbl1.Text = (string)jeuEnr["libelle"] + " :";
+                        lbl1.Location = new Point(15, i * 25);
+                        lbl1.AutoSize = true;
+                        groupBoxReservation.Controls.Add(lbl1);
+                        lbl2 = new Label();
+                        lbl2.Text = jeuEnr["quantitereservee"].ToString();
+                        lbl2.Location = new Point(155, i * 25);
+                        lbl2.AutoSize = true;
+                        groupBoxReservation.Controls.Add(lbl2);
+                        i += 1;
+                    }
+                    Label lbl3;
+                    Label lbl4;
+                    lbl3 = new Label();
+                    lbl3.Text = "Montant Totale :";
+                    lbl3.Location = new Point(15, i * 25);
+                    lbl3.AutoSize = true;
+                    lbl4 = new Label();
+                    lbl4.Text = "Mode de règlement :";
+                    lbl4.Location = new Point(15, (i + 1) * 25);
+                    lbl4.AutoSize = true;
+                    Label lbl5;
+                    Label lbl6;
+                    lbl5 = new Label();
+                    lbl5.Text = jeuEnr["montanttotal"].ToString();
+                    lbl5.Location = new Point(155, i * 25);
+                    lbl5.AutoSize = true;
+                    lbl6 = new Label();
+                    lbl6.Text = jeuEnr["modereglement"].ToString();
+                    lbl6.Location = new Point(155, (i + 1) * 25);
+                    lbl6.AutoSize = true;
+                    groupBoxReservation.Controls.Add(lbl3);
+                    groupBoxReservation.Controls.Add(lbl4);
+                    groupBoxReservation.Controls.Add(lbl5);
+                    groupBoxReservation.Controls.Add(lbl6);
 
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                }
+                catch (MySqlException erreur)
                 {
-                    maCnx.Close();
+                    MessageBox.Show("Erreur " + erreur.ToString());
+                }
+                finally
+                {
+                    if (maCnx is object & maCnx.State == ConnectionState.Open)
+                    {
+                        maCnx.Close();
+                    }
                 }
             }
         }

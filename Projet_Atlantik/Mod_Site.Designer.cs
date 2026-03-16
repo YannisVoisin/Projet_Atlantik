@@ -28,20 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.groupBoxSite = new System.Windows.Forms.GroupBox();
-            this.labelSite = new System.Windows.Forms.Label();
-            this.textBoxSite = new System.Windows.Forms.TextBox();
-            this.textBoxRang = new System.Windows.Forms.TextBox();
-            this.labelRang = new System.Windows.Forms.Label();
-            this.textBoxIdentifiant = new System.Windows.Forms.TextBox();
-            this.labelIdentifiant = new System.Windows.Forms.Label();
             this.textBoxHMAC = new System.Windows.Forms.TextBox();
             this.labelHMAC = new System.Windows.Forms.Label();
+            this.textBoxIdentifiant = new System.Windows.Forms.TextBox();
+            this.labelIdentifiant = new System.Windows.Forms.Label();
+            this.textBoxRang = new System.Windows.Forms.TextBox();
+            this.labelRang = new System.Windows.Forms.Label();
+            this.textBoxSite = new System.Windows.Forms.TextBox();
+            this.labelSite = new System.Windows.Forms.Label();
             this.checkBoxProduction = new System.Windows.Forms.CheckBox();
             this.textBoxMel = new System.Windows.Forms.TextBox();
             this.labelMel = new System.Windows.Forms.Label();
             this.buttonModifier = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.groupBoxSite.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBoxSite
@@ -61,37 +64,22 @@
             this.groupBoxSite.TabStop = false;
             this.groupBoxSite.Text = "Identifiants PayBox";
             // 
-            // labelSite
+            // textBoxHMAC
             // 
-            this.labelSite.AutoSize = true;
-            this.labelSite.Location = new System.Drawing.Point(6, 33);
-            this.labelSite.Name = "labelSite";
-            this.labelSite.Size = new System.Drawing.Size(36, 16);
-            this.labelSite.TabIndex = 0;
-            this.labelSite.Text = "Site :";
+            this.textBoxHMAC.Location = new System.Drawing.Point(142, 153);
+            this.textBoxHMAC.Multiline = true;
+            this.textBoxHMAC.Name = "textBoxHMAC";
+            this.textBoxHMAC.Size = new System.Drawing.Size(170, 140);
+            this.textBoxHMAC.TabIndex = 3;
             // 
-            // textBoxSite
+            // labelHMAC
             // 
-            this.textBoxSite.Location = new System.Drawing.Point(142, 33);
-            this.textBoxSite.Name = "textBoxSite";
-            this.textBoxSite.Size = new System.Drawing.Size(61, 22);
-            this.textBoxSite.TabIndex = 1;
-            // 
-            // textBoxRang
-            // 
-            this.textBoxRang.Location = new System.Drawing.Point(142, 73);
-            this.textBoxRang.Name = "textBoxRang";
-            this.textBoxRang.Size = new System.Drawing.Size(35, 22);
-            this.textBoxRang.TabIndex = 3;
-            // 
-            // labelRang
-            // 
-            this.labelRang.AutoSize = true;
-            this.labelRang.Location = new System.Drawing.Point(6, 73);
-            this.labelRang.Name = "labelRang";
-            this.labelRang.Size = new System.Drawing.Size(46, 16);
-            this.labelRang.TabIndex = 2;
-            this.labelRang.Text = "Rang :";
+            this.labelHMAC.AutoSize = true;
+            this.labelHMAC.Location = new System.Drawing.Point(6, 153);
+            this.labelHMAC.Name = "labelHMAC";
+            this.labelHMAC.Size = new System.Drawing.Size(75, 16);
+            this.labelHMAC.TabIndex = 2;
+            this.labelHMAC.Text = "Clé HMAC :";
             // 
             // textBoxIdentifiant
             // 
@@ -109,22 +97,37 @@
             this.labelIdentifiant.TabIndex = 2;
             this.labelIdentifiant.Text = "Identifiant :";
             // 
-            // textBoxHMAC
+            // textBoxRang
             // 
-            this.textBoxHMAC.Location = new System.Drawing.Point(142, 153);
-            this.textBoxHMAC.Multiline = true;
-            this.textBoxHMAC.Name = "textBoxHMAC";
-            this.textBoxHMAC.Size = new System.Drawing.Size(170, 140);
-            this.textBoxHMAC.TabIndex = 3;
+            this.textBoxRang.Location = new System.Drawing.Point(142, 73);
+            this.textBoxRang.Name = "textBoxRang";
+            this.textBoxRang.Size = new System.Drawing.Size(35, 22);
+            this.textBoxRang.TabIndex = 3;
             // 
-            // labelHMAC
+            // labelRang
             // 
-            this.labelHMAC.AutoSize = true;
-            this.labelHMAC.Location = new System.Drawing.Point(6, 153);
-            this.labelHMAC.Name = "labelHMAC";
-            this.labelHMAC.Size = new System.Drawing.Size(75, 16);
-            this.labelHMAC.TabIndex = 2;
-            this.labelHMAC.Text = "Clé HMAC :";
+            this.labelRang.AutoSize = true;
+            this.labelRang.Location = new System.Drawing.Point(6, 73);
+            this.labelRang.Name = "labelRang";
+            this.labelRang.Size = new System.Drawing.Size(46, 16);
+            this.labelRang.TabIndex = 2;
+            this.labelRang.Text = "Rang :";
+            // 
+            // textBoxSite
+            // 
+            this.textBoxSite.Location = new System.Drawing.Point(142, 33);
+            this.textBoxSite.Name = "textBoxSite";
+            this.textBoxSite.Size = new System.Drawing.Size(61, 22);
+            this.textBoxSite.TabIndex = 1;
+            // 
+            // labelSite
+            // 
+            this.labelSite.AutoSize = true;
+            this.labelSite.Location = new System.Drawing.Point(6, 33);
+            this.labelSite.Name = "labelSite";
+            this.labelSite.Size = new System.Drawing.Size(36, 16);
+            this.labelSite.TabIndex = 0;
+            this.labelSite.Text = "Site :";
             // 
             // checkBoxProduction
             // 
@@ -162,6 +165,10 @@
             this.buttonModifier.UseVisualStyleBackColor = true;
             this.buttonModifier.Click += new System.EventHandler(this.buttonModifier_Click);
             // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // modSite
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -177,6 +184,7 @@
             this.Load += new System.EventHandler(this.modSite_Load);
             this.groupBoxSite.ResumeLayout(false);
             this.groupBoxSite.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -197,5 +205,6 @@
         private System.Windows.Forms.TextBox textBoxMel;
         private System.Windows.Forms.Label labelMel;
         private System.Windows.Forms.Button buttonModifier;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

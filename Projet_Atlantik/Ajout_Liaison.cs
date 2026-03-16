@@ -37,24 +37,12 @@ namespace Projet_Atlantik
                     Secteur s = new Secteur((int)jeuEnr["nosecteur"], (string)jeuEnr["nom"]);
                     listBoxSecteurs.Items.Add(s);
                 }
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
-            }
-            try
-            {
+                maCnx.Close();
+
                 maCnx.Open(); // on se connecte
                 requête = "Select * from port;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                jeuEnr = maCde.ExecuteReader();
+                var maCde2 = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde2.ExecuteReader();
                 while (jeuEnr.Read())
                 {
                     Port p = new Port((int)jeuEnr["noport"], jeuEnr["nom"].ToString());
@@ -77,7 +65,7 @@ namespace Projet_Atlantik
 
         private void buttonAjoutLiaison_Click(object sender, EventArgs e)
         {
-            var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
+            var objetRegEx = new Regex("^[0-9]*$");
             // Nombre : ^[0-9]*$
             // Alphabétique (sans accent, sans blanc : ^[a-zA-Z]*$
             // Alphabétique (avec accent) : ^[a-zA-Zéèêëçàâôù ûïî]*$
@@ -127,7 +115,7 @@ namespace Projet_Atlantik
             }
             else
             {
-                MessageBox.Show("Tous les champs n'ont pas été remplies");
+                MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
             }
         }
     }

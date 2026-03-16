@@ -77,7 +77,6 @@ namespace Projet_Atlantik
                     groupBoxBateau.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(115, i * 35);
-                    tbx.Name = "textBox";
                     tbx.Tag = (string)jeuEnr["lettrecategorie"];
                     tbx.Text = jeuEnr["capacitemax"].ToString();
                     groupBoxBateau.Controls.Add(tbx);
@@ -104,7 +103,7 @@ namespace Projet_Atlantik
             foreach (Control c in groupBoxBateau.Controls)
             {
                 var résultatTestControls = objetRegEx.Match(c.Text);
-                if (c.Name == "textBox" && (!résultatTestControls.Success || c.Text == ""))
+                if (c is TextBox && (!résultatTestControls.Success || c.Text == ""))
                 {
                     errorProvider.SetError(c, "Champ invalide");
                     error = true;
@@ -123,7 +122,7 @@ namespace Projet_Atlantik
                     requête = "Update contenir set capacitemax = @capacitemax where nobateau = @nobateau and lettrecategorie = @lettrecategorie;";
                     foreach (Control c in groupBoxBateau.Controls)
                     {
-                        if (c.Name == "textBox")
+                        if (c is TextBox)
                         {
                             string lettreCategorie = c.Tag.ToString();
                             double capaciteMax = double.Parse(c.Text);

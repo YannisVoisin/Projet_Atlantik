@@ -36,50 +36,25 @@ namespace Projet_Atlantik
                     Secteur s = new Secteur((int)jeuEnr["nosecteur"], jeuEnr["nom"].ToString());
                     listBoxSecteurs.Items.Add(s);
                 }
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
-            }
-            try
-            {
+                maCnx.Close();
                 maCnx.Open(); // on se connecte
                 requête = "Select * from periode;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                jeuEnr = maCde.ExecuteReader();
+                var maCde2 = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde2.ExecuteReader();
                 while (jeuEnr.Read())
                 {
                     Periode p = new Periode((short)jeuEnr["noperiode"], (DateTime)jeuEnr["datedebut"], (DateTime)jeuEnr["datefin"]);
                     comboBoxPeriode.Items.Add(p);
                 }
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
-            }
-            try
-            {
+                maCnx.Close();
+
                 maCnx.Open(); // on se connecte
                 Label lbl;
                 TextBox tbx;
                 int i = 2;
                 requête = "Select * from type;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                jeuEnr = maCde.ExecuteReader();
+                var maCde3 = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde3.ExecuteReader();
                 while (jeuEnr.Read())
                 {
                     lbl = new Label();
@@ -89,7 +64,6 @@ namespace Projet_Atlantik
                     groupBoxTarifs.Controls.Add(lbl);
                     tbx = new TextBox();
                     tbx.Location = new Point(155, i * 25);
-                    tbx.Name = "textBox";
                     tbx.Tag = (string)jeuEnr["lettrecategorie"] + ";" + jeuEnr["notype"].ToString();
                     groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
@@ -148,7 +122,7 @@ namespace Projet_Atlantik
             foreach (Control c in groupBoxTarifs.Controls)
             {
                 var résultatTest = objetRegEx.Match(c.Text);
-                if (c.Name == "textBox" && (!résultatTest.Success || c.Text == ""))
+                if (c is TextBox && (!résultatTest.Success || c.Text == ""))
                 {
                     errorProvider.SetError(c, "Champ invalide");
                     error = true;
@@ -169,7 +143,7 @@ namespace Projet_Atlantik
                     requête = "Insert into tarifer (noperiode, lettrecategorie, notype, noliaison, tarif) values (@noperiode, @lettrecategorie, @notype, @noliaison, @tarif);";
                     foreach (Control c in groupBoxTarifs.Controls)
                     {
-                        if (c.Name == "textBox")
+                        if (c is TextBox)
                         {
                             string type = c.Tag.ToString();
                             string[] words = type.Split(';');
@@ -203,7 +177,7 @@ namespace Projet_Atlantik
             }
             else
             {
-                MessageBox.Show("Tous les champs n'ont pas été remplies");
+                MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
             }
         }
     }

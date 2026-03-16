@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -35,24 +36,12 @@ namespace Projet_Atlantik
                     Secteur s = new Secteur((int)jeuEnr["nosecteur"], jeuEnr["nom"].ToString());
                     listBoxSecteurs.Items.Add(s);
                 }
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
-                {
-                    maCnx.Close();
-                }
-            }
-            try
-            {
+                maCnx.Close();
+
                 maCnx.Open(); // on se connecte
                 requête = "select * from bateau;";
-                var maCde = new MySqlCommand(requête, maCnx);
-                jeuEnr = maCde.ExecuteReader();
+                var maCde2 = new MySqlCommand(requête, maCnx);
+                jeuEnr = maCde2.ExecuteReader();
                 while (jeuEnr.Read())
                 {
                     Bateau b = new Bateau((int)jeuEnr["nobateau"], (string)jeuEnr["nom"]);
@@ -108,36 +97,48 @@ namespace Projet_Atlantik
 
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
-            MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-            string requête;
-            try
+            var objetRegEx = new Regex("^[0-9-/]*$");
+            var résultatTestDateArrivee = objetRegEx.Match(dateArrivee.Text);
+            var résultatTestDateDepart = objetRegEx.Match(dateDepart.Text);
+            var résultatTestHeurArrivee = objetRegEx.Match(heurArrivee.Text);
+            var résultatTestHeurDepart = objetRegEx.Match(heurDepart.Text);
+            if (comboBoxLiaison.SelectedItem != null && comboBoxBateau.SelectedItem != null && résultatTestDateArrivee.Success && résultatTestDateDepart.Success && résultatTestHeurArrivee.Success && résultatTestHeurDepart.Success)
             {
-                int noLiaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoLiaison();
-                int noBateau = ((Bateau)comboBoxBateau.SelectedItem).GetNoBateau();
-                DateTime dateHeureDepart = DateTime.Parse(dateDepart.Text + " " + heurDepart.Text);
-                DateTime dateHeureArrivee = DateTime.Parse(dateArrivee.Text + " " + heurArrivee.Text);
-                int nbLigneAffectées;
-                maCnx.Open(); // on se connecte
-                requête = "Insert into traversee (noliaison, nobateau, dateheuredepart, dateheurearrivee, clotureembarquement) values (@noliaison, @nobateau, @dateheuredepart, @dateheurearrivee, 0);";
-                var maCde = new MySqlCommand(requête, maCnx);
-                maCde.Parameters.AddWithValue("@noliaison", noLiaison);
-                maCde.Parameters.AddWithValue("@nobateau", noBateau);
-                maCde.Parameters.AddWithValue("@dateheuredepart", dateHeureDepart);
-                maCde.Parameters.AddWithValue("@dateheurearrivee", dateHeureArrivee);
-                nbLigneAffectées = maCde.ExecuteNonQuery();
-                MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
-            }
-            catch (MySqlException erreur)
-            {
-                MessageBox.Show("Erreur " + erreur.ToString());
-            }
-            finally
-            {
-                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                MySqlConnection maCnx; // ! déclaration avant le bloc Try
+                maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+                string requête;
+                try
                 {
-                    maCnx.Close();
+                    int noLiaison = ((Liaison)(comboBoxLiaison.SelectedItem)).GetNoLiaison();
+                    int noBateau = ((Bateau)comboBoxBateau.SelectedItem).GetNoBateau();
+                    DateTime dateHeureDepart = DateTime.Parse(dateDepart.Text + " " + heurDepart.Text);
+                    DateTime dateHeureArrivee = DateTime.Parse(dateArrivee.Text + " " + heurArrivee.Text);
+                    int nbLigneAffectées;
+                    maCnx.Open(); // on se connecte
+                    requête = "Insert into traversee (noliaison, nobateau, dateheuredepart, dateheurearrivee, clotureembarquement) values (@noliaison, @nobateau, @dateheuredepart, @dateheurearrivee, 0);";
+                    var maCde = new MySqlCommand(requête, maCnx);
+                    maCde.Parameters.AddWithValue("@noliaison", noLiaison);
+                    maCde.Parameters.AddWithValue("@nobateau", noBateau);
+                    maCde.Parameters.AddWithValue("@dateheuredepart", dateHeureDepart);
+                    maCde.Parameters.AddWithValue("@dateheurearrivee", dateHeureArrivee);
+                    nbLigneAffectées = maCde.ExecuteNonQuery();
+                    MessageBox.Show("Nombre de ligne affectée(s) :" + nbLigneAffectées.ToString());
                 }
+                catch (MySqlException erreur)
+                {
+                    MessageBox.Show("Erreur " + erreur.ToString());
+                }
+                finally
+                {
+                    if (maCnx is object & maCnx.State == ConnectionState.Open)
+                    {
+                        maCnx.Close();
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
             }
         }
     }
