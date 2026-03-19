@@ -63,7 +63,7 @@ namespace Projet_Atlantik
             }
         }
 
-        private void buttonAjoutLiaison_Click(object sender, EventArgs e)
+        private void textBoxDistance_Validating(object sender, CancelEventArgs e)
         {
             var objetRegEx = new Regex("^[0-9]*$");
             // Nombre : ^[0-9]*$
@@ -71,11 +71,25 @@ namespace Projet_Atlantik
             // Alphabétique (avec accent) : ^[a-zA-Zéèêëçàâôù ûïî]*$
 
             var résultatTest = objetRegEx.Match(textBoxDistance.Text);
-
-            if (listBoxSecteurs.SelectedItem != null && comboBoxDepart.SelectedItem != null && comboBoxArrivee.SelectedItem != null && textBoxDistance.Text != null)
+            if (!résultatTest.Success || textBoxDistance.Text == "")
             {
-                if (résultatTest.Success)
-                {
+                // KO : Fond de la zone de saisie passe en rouge
+                textBoxDistance.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(textBoxDistance, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                textBoxDistance.BackColor = Color.Green;
+                errorProvider.Clear();
+            }
+        }
+
+        private void buttonAjoutLiaison_Click(object sender, EventArgs e)
+        {
+            if (listBoxSecteurs.SelectedItem != null && comboBoxDepart.SelectedItem != null && comboBoxArrivee.SelectedItem != null && textBoxDistance.BackColor == Color.Green)
+            {
                     errorProvider.Clear();
                     MySqlConnection maCnx; // ! déclaration avant le bloc Try
                     maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
@@ -107,11 +121,6 @@ namespace Projet_Atlantik
                             maCnx.Close();
                         }
                     }
-                }
-                else
-                {
-                    errorProvider.SetError(this.textBoxDistance, "Nom invalide");
-                }
             }
             else
             {

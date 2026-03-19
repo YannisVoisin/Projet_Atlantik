@@ -1,4 +1,6 @@
 ﻿using MySql.Data.MySqlClient;
+using Mysqlx;
+using Org.BouncyCastle.Asn1.Crmf;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,6 +47,7 @@ namespace Projet_Atlantik
                     tbx = new TextBox();
                     tbx.Location = new Point(115, i * 35);
                     tbx.Tag = (string)jeuEnr["lettrecategorie"];
+                    tbx.Validating += TbxValidating;
                     groupBoxBateau.Controls.Add(tbx);
                     i += 1;
                 }
@@ -62,22 +65,35 @@ namespace Projet_Atlantik
             }
         }
 
+        private void TbxValidating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9]*$");
+            var résultatTestControls = objetRegEx.Match(((TextBox)(sender)).Text);
+            if (((TextBox)(sender)) is TextBox && (!résultatTestControls.Success || ((TextBox)(sender)).Text == ""))
+            {
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
+            }
+            else
+            {
+                ((TextBox)(sender)).BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
             bool error = false;
-            var objetRegEx = new Regex("^[0-9]*$");
             foreach (Control c in groupBoxBateau.Controls)
             {
-                var résultatTestControls = objetRegEx.Match(c.Text);
-                if (c is TextBox && (!résultatTestControls.Success || c.Text == ""))
+                if (c.Text == "")
                 {
-                    errorProvider.SetError(c, "Champ invalide");
                     error = true;
                 }
             }
-            var objetRegEx2 = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
-            var résultatTestBateau = objetRegEx2.Match(textBoxBateau.Text);
-            if (error == false && résultatTestBateau.Success && textBoxBateau.Text != "")
+            if (error == false && textBoxBateau != null) 
             {
                 MySqlConnection maCnx; // ! déclaration avant le bloc Try
                 maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
@@ -140,7 +156,25 @@ namespace Projet_Atlantik
             }
             else
             {
-                MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
+                MessageBox.Show("Tous les champs n'ont pas été remplies !");
+            }
+        }
+
+        private void textBoxBateau_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
+            var résultatTest = objetRegEx.Match(textBoxBateau.Text);
+            if (!résultatTest.Success || textBoxBateau.Text == "")
+            {
+                textBoxBateau.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(textBoxBateau, "Nom invalide");
+            }
+            else
+            {
+                textBoxBateau.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
     }

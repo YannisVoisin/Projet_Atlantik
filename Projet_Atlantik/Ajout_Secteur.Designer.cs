@@ -51,6 +51,7 @@
             this.textBoxSecteur.Name = "textBoxSecteur";
             this.textBoxSecteur.Size = new System.Drawing.Size(100, 22);
             this.textBoxSecteur.TabIndex = 1;
+            this.textBoxSecteur.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxSecteur_Validating);
             // 
             // buttonAjoutSecteur
             // 

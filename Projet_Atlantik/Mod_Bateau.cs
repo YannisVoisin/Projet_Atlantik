@@ -79,6 +79,7 @@ namespace Projet_Atlantik
                     tbx.Location = new Point(115, i * 35);
                     tbx.Tag = (string)jeuEnr["lettrecategorie"];
                     tbx.Text = jeuEnr["capacitemax"].ToString();
+                    tbx.Validating += TbxValidating;
                     groupBoxBateau.Controls.Add(tbx);
                     i += 1;
                 }
@@ -93,6 +94,23 @@ namespace Projet_Atlantik
                 {
                     maCnx.Close();
                 }
+            }
+        }
+        private void TbxValidating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9]*$");
+            var résultatTestControls = objetRegEx.Match(((TextBox)(sender)).Text);
+            if (((TextBox)(sender)) is TextBox && (!résultatTestControls.Success || ((TextBox)(sender)).Text == ""))
+            {
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
+            }
+            else
+            {
+                ((TextBox)(sender)).BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
 

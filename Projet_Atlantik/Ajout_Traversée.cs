@@ -98,11 +98,11 @@ namespace Projet_Atlantik
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
             var objetRegEx = new Regex("^[0-9-/]*$");
+            var objetRegEx2 = new Regex("^[0-9-:]*$");
             var résultatTestDateArrivee = objetRegEx.Match(dateArrivee.Text);
             var résultatTestDateDepart = objetRegEx.Match(dateDepart.Text);
-            var résultatTestHeurArrivee = objetRegEx.Match(heurArrivee.Text);
-            var résultatTestHeurDepart = objetRegEx.Match(heurDepart.Text);
-            if (comboBoxLiaison.SelectedItem != null && comboBoxBateau.SelectedItem != null && résultatTestDateArrivee.Success && résultatTestDateDepart.Success && résultatTestHeurArrivee.Success && résultatTestHeurDepart.Success)
+            var résultatTestHeurArrivee = objetRegEx2.Match(heurArrivee.Text);
+            if (comboBoxLiaison.SelectedItem != null && comboBoxBateau.SelectedItem != null && dateDepart.BackColor == Color.Green && dateArrivee.BackColor == Color.Green && heurDepart.BackColor == Color.Green && heurArrivee.BackColor == Color.Green)
             {
                 MySqlConnection maCnx; // ! déclaration avant le bloc Try
                 maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
@@ -139,6 +139,86 @@ namespace Projet_Atlantik
             else
             {
                 MessageBox.Show("Tous les champs n'ont pas été remplies ou sont incorrects.");
+            }
+        }
+
+        private void heurDepart_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9-:]*$");
+            var résultatTest = objetRegEx.Match(heurDepart.Text);
+            if (!résultatTest.Success || heurDepart.Text == "")
+            {
+                // KO : Fond de la zone de saisie passe en rouge
+                heurDepart.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(heurDepart, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                heurDepart.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
+        private void heurArrivee_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9-:]*$");
+            var résultatTest = objetRegEx.Match(heurArrivee.Text);
+            if (!résultatTest.Success || heurArrivee.Text == "")
+            {
+                // KO : Fond de la zone de saisie passe en rouge
+                heurArrivee.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(heurArrivee, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                heurArrivee.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
+        private void dateDepart_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9-/]*$");
+            var résultatTest = objetRegEx.Match(dateDepart.Text);
+            if (!résultatTest.Success || dateDepart.Text == "")
+            {
+                // KO : Fond de la zone de saisie passe en rouge
+                dateDepart.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(dateDepart, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                dateDepart.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
+        private void dateArrivee_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9-/]*$");
+            var résultatTest = objetRegEx.Match(dateArrivee.Text);
+            if (!résultatTest.Success || dateArrivee.Text == "")
+            {
+                // KO : Fond de la zone de saisie passe en rouge
+                dateArrivee.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(dateArrivee, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                dateArrivee.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
     }

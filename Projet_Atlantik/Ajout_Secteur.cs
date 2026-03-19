@@ -21,18 +21,7 @@ namespace Projet_Atlantik
 
         private void buttonAjoutSecteur_Click(object sender, EventArgs e)
         {
-            var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
-            // Nombre : ^[0-9]*$
-            // Alphabétique (sans accent, sans blanc : ^[a-zA-Z]*$
-            // Alphabétique (avec accent) : ^[a-zA-Zéèêëçàâôù ûïî]*$
-
-            var résultatTest = objetRegEx.Match(textBoxSecteur.Text);
-            if (!résultatTest.Success)
-            {
-                // KO : Fond de la zone de saisie passe en rouge
-                errorProvider.SetError(textBoxSecteur, "Nom invalide");
-            }
-            else
+            if (textBoxSecteur.BackColor == Color.Green)
             {
                 // OK : Fond de la zone de saisie passe en vert
                 errorProvider.Clear();
@@ -62,6 +51,30 @@ namespace Projet_Atlantik
                         maCnx.Close();
                     }
                 }
+            }
+        }
+
+        private void textBoxSecteur_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
+            // Nombre : ^[0-9]*$
+            // Alphabétique (sans accent, sans blanc : ^[a-zA-Z]*$
+            // Alphabétique (avec accent) : ^[a-zA-Zéèêëçàâôù ûïî]*$
+
+            var résultatTest = objetRegEx.Match(textBoxSecteur.Text);
+            if (!résultatTest.Success || textBoxSecteur.Text == "")
+            {
+                // KO : Fond de la zone de saisie passe en rouge
+                textBoxSecteur.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(textBoxSecteur, "Nom invalide");
+            }
+            else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                textBoxSecteur.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
     }

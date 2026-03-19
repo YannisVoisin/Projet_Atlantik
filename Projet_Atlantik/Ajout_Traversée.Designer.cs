@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.comboBoxLiaison = new System.Windows.Forms.ComboBox();
             this.labelLiaison = new System.Windows.Forms.Label();
             this.listBoxSecteurs = new System.Windows.Forms.ListBox();
@@ -41,6 +42,8 @@
             this.dateArrivee = new System.Windows.Forms.DateTimePicker();
             this.comboBoxBateau = new System.Windows.Forms.ComboBox();
             this.buttonAjouter = new System.Windows.Forms.Button();
+            this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // comboBoxLiaison
@@ -113,6 +116,7 @@
             this.heurDepart.Name = "heurDepart";
             this.heurDepart.Size = new System.Drawing.Size(91, 22);
             this.heurDepart.TabIndex = 16;
+            this.heurDepart.Validating += new System.ComponentModel.CancelEventHandler(this.heurDepart_Validating);
             // 
             // heurArrivee
             // 
@@ -121,6 +125,7 @@
             this.heurArrivee.Name = "heurArrivee";
             this.heurArrivee.Size = new System.Drawing.Size(91, 22);
             this.heurArrivee.TabIndex = 17;
+            this.heurArrivee.Validating += new System.ComponentModel.CancelEventHandler(this.heurArrivee_Validating);
             // 
             // dateDepart
             // 
@@ -129,6 +134,7 @@
             this.dateDepart.Name = "dateDepart";
             this.dateDepart.Size = new System.Drawing.Size(92, 22);
             this.dateDepart.TabIndex = 19;
+            this.dateDepart.Validating += new System.ComponentModel.CancelEventHandler(this.dateDepart_Validating);
             // 
             // dateArrivee
             // 
@@ -137,6 +143,7 @@
             this.dateArrivee.Name = "dateArrivee";
             this.dateArrivee.Size = new System.Drawing.Size(92, 22);
             this.dateArrivee.TabIndex = 20;
+            this.dateArrivee.Validating += new System.ComponentModel.CancelEventHandler(this.dateArrivee_Validating);
             // 
             // comboBoxBateau
             // 
@@ -155,6 +162,10 @@
             this.buttonAjouter.Text = "Ajouter";
             this.buttonAjouter.UseVisualStyleBackColor = true;
             this.buttonAjouter.Click += new System.EventHandler(this.buttonAjouter_Click);
+            // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
             // 
             // ajoutTraversee
             // 
@@ -177,6 +188,7 @@
             this.Name = "ajoutTraversee";
             this.Text = "Ajouter une traversée";
             this.Load += new System.EventHandler(this.ajoutTraversee_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -197,5 +209,6 @@
         private System.Windows.Forms.DateTimePicker dateArrivee;
         private System.Windows.Forms.ComboBox comboBoxBateau;
         private System.Windows.Forms.Button buttonAjouter;
+        private System.Windows.Forms.ErrorProvider errorProvider;
     }
 }

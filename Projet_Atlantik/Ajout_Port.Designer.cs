@@ -51,6 +51,7 @@
             this.textBoxPort.Name = "textBoxPort";
             this.textBoxPort.Size = new System.Drawing.Size(100, 22);
             this.textBoxPort.TabIndex = 1;
+            this.textBoxPort.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxPort_Validating);
             // 
             // buttonAjoutPort
             // 

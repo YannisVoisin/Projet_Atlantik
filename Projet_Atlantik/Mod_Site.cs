@@ -55,67 +55,91 @@ namespace Projet_Atlantik
             }
         }
 
-        private void buttonModifier_Click(object sender, EventArgs e)
+        private void TbxValidating(object sender, CancelEventArgs e)
         {
-            bool error = false;
             var objetRegEx = new Regex("^[0-9]*$");
             var objetRegEx2 = new Regex("^[a-zA-Z-0-9]*$");
-            foreach (Control c in groupBoxSite.Controls)
+            var résultatTest = objetRegEx.Match(((TextBox)(sender)).Text);
+            var résultatTestHMAC = objetRegEx2.Match(((TextBox)(sender)).Text);
+            if (((TextBox)(sender)).Name == "textBoxHMAC" && ((TextBox)(sender)) is TextBox && !résultatTestHMAC.Success)
             {
-                var résultatTest = objetRegEx.Match(c.Text);
-                var résultatTestHMAC = objetRegEx2.Match(c.Text);
-                if (c.Name == "textBoxHMAC" && c is TextBox && (!résultatTestHMAC.Success || c.Text == ""))
-                {
-                    errorProvider.SetError(c, "Champ invalide");
-                    error = true;
-                }
-                else if (c.Name != "textBoxHMAC" && c is TextBox && (!résultatTest.Success || c.Text == ""))
-                {
-                    errorProvider.SetError(c, "Champ invalide");
-                    error = true;
-                }
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
             }
-            var résultatTestMel = objetRegEx2.Match(textBoxMel.Text);
-            if (error == false && résultatTestMel.Success) 
+            else if (((TextBox)(sender)).Name != "textBoxHMAC" && ((TextBox)(sender)) is TextBox && !résultatTest.Success)
             {
-                MySqlConnection maCnx; // ! déclaration avant le bloc Try
-                maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-                string requête;
-                try
-                {
-                    int site_pb = int.Parse(textBoxSite.Text);
-                    int rang_pb = int.Parse(textBoxRang.Text);
-                    string identifiant_pb = textBoxIdentifiant.Text;
-                    string clehmac_pb = textBoxHMAC.Text;
-                    bool enproduction = checkBoxProduction.Checked;
-                    string melsite = textBoxMel.Text;
-                    maCnx.Open(); // on se connecte
-                    requête = "Update parametres set site_pb = @site_pb, rang_pb = @rang_pb, identifiant_pb = @identifiant_pb, clehmac_pb = @clehmac_pb, enproduction = @enproduction, melsite = @melsite where identifiant_pb = @identifiant_pb ;";
-                    var maCde = new MySqlCommand(requête, maCnx);
-                    maCde.Parameters.AddWithValue("@site_pb", site_pb);
-                    maCde.Parameters.AddWithValue("@rang_pb", rang_pb);
-                    maCde.Parameters.AddWithValue("@identifiant_pb", identifiant_pb);
-                    maCde.Parameters.AddWithValue("@clehmac_pb", clehmac_pb);
-                    maCde.Parameters.AddWithValue("@enproduction", enproduction);
-                    maCde.Parameters.AddWithValue("@melsite", melsite);
-                    maCde.ExecuteNonQuery();
-                    MessageBox.Show("Modification du site effectuer");
-                }
-                catch (MySqlException erreur)
-                {
-                    MessageBox.Show("Erreur " + erreur.ToString());
-                }
-                finally
-                {
-                    if (maCnx is object & maCnx.State == ConnectionState.Open)
-                    {
-                        maCnx.Close();
-                    }
-                }
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
+
             }
             else
             {
-                MessageBox.Show("Tous les champs ne sont pas corrects.");
+                ((TextBox)(sender)).BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
+        private void buttonModifier_Click(object sender, EventArgs e)
+        {
+            foreach (Control c in groupBoxSite.Controls)
+            {
+                c.Validating += TbxValidating;
+            }
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
+            try
+            {
+                int site_pb = int.Parse(textBoxSite.Text);
+                int rang_pb = int.Parse(textBoxRang.Text);
+                string identifiant_pb = textBoxIdentifiant.Text;
+                string clehmac_pb = textBoxHMAC.Text;
+                bool enproduction = checkBoxProduction.Checked;
+                string melsite = textBoxMel.Text;
+                maCnx.Open(); // on se connecte
+                requête = "Update parametres set site_pb = @site_pb, rang_pb = @rang_pb, identifiant_pb = @identifiant_pb, clehmac_pb = @clehmac_pb, enproduction = @enproduction, melsite = @melsite where identifiant_pb = @identifiant_pb ;";
+                var maCde = new MySqlCommand(requête, maCnx);
+                maCde.Parameters.AddWithValue("@site_pb", site_pb);
+                maCde.Parameters.AddWithValue("@rang_pb", rang_pb);
+                maCde.Parameters.AddWithValue("@identifiant_pb", identifiant_pb);
+                maCde.Parameters.AddWithValue("@clehmac_pb", clehmac_pb);
+                maCde.Parameters.AddWithValue("@enproduction", enproduction);
+                maCde.Parameters.AddWithValue("@melsite", melsite);
+                maCde.ExecuteNonQuery();
+                MessageBox.Show("Modification du site effectuer");
+            }
+            catch (MySqlException erreur)
+            {
+                MessageBox.Show("Erreur " + erreur.ToString());
+            }
+            finally
+            {
+                if (maCnx is object & maCnx.State == ConnectionState.Open)
+                {
+                    maCnx.Close();
+                }
+            }
+        }
+
+        private void textBoxMel_Validating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî@.]*$");
+            var résultatTest = objetRegEx.Match(((TextBox)(sender)).Text);
+            if (((TextBox)(sender)) is TextBox && !résultatTest.Success)
+            {
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
+
+            }
+            else
+            {
+                ((TextBox)(sender)).BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
     }

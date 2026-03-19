@@ -48,14 +48,6 @@ namespace Projet_Atlantik
                     maCnx.Close();
                 }
             }
-        }
-
-        private void comboBoxClient_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            MySqlConnection maCnx; // ! déclaration avant le bloc Try
-            MySqlDataReader jeuEnr = null;
-            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
-            string requête;
             listViewReservation.View = View.Details;
             listViewReservation.GridLines = true;
             listViewReservation.FullRowSelect = true;
@@ -63,6 +55,15 @@ namespace Projet_Atlantik
             listViewReservation.Columns.Add("Liaison", 100);
             listViewReservation.Columns.Add("n° Traversée", 80);
             listViewReservation.Columns.Add("Date départ", 120);
+        }
+
+        private void comboBoxClient_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            listViewReservation.Items.Clear();
+            MySqlConnection maCnx; // ! déclaration avant le bloc Try
+            MySqlDataReader jeuEnr = null;
+            maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
+            string requête;
             try
             {
                 string nomClient =((Client)comboBoxClient.SelectedItem).GetNom();
@@ -100,7 +101,7 @@ namespace Projet_Atlantik
 
         private void listViewReservation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (int.Parse(listViewReservation.SelectedItems[0].SubItems[0].Text) != 0) 
+            if (listViewReservation.SelectedItems.Count != 0) 
             {
                 MySqlConnection maCnx; // ! déclaration avant le bloc Try
                 MySqlDataReader jeuEnr = null;

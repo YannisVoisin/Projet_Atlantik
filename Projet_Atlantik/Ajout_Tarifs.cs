@@ -65,6 +65,7 @@ namespace Projet_Atlantik
                     tbx = new TextBox();
                     tbx.Location = new Point(155, i * 25);
                     tbx.Tag = (string)jeuEnr["lettrecategorie"] + ";" + jeuEnr["notype"].ToString();
+                    tbx.Validating += TbxValidating;
                     groupBoxTarifs.Controls.Add(tbx);
                     i += 1;
                 }
@@ -79,6 +80,24 @@ namespace Projet_Atlantik
                 {
                     maCnx.Close();
                 }
+            }
+        }
+        private void TbxValidating(object sender, CancelEventArgs e)
+        {
+            var objetRegEx = new Regex("^[0-9]*$");
+            var résultatTest = objetRegEx.Match(((TextBox)(sender)).Text);
+            if (((TextBox)(sender)) is TextBox && (!résultatTest.Success || ((TextBox)(sender)).Text == ""))
+            {
+                ((TextBox)(sender)).BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
+                    
+            }
+            else
+            {
+                ((TextBox)(sender)).BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
             }
         }
         private void listBoxSecteurs_SelectedIndexChanged(object sender, EventArgs e)
@@ -118,13 +137,10 @@ namespace Projet_Atlantik
         private void buttonAjouter_Click(object sender, EventArgs e)
         {
             bool error = false;
-            var objetRegEx = new Regex("^[0-9]*$");
             foreach (Control c in groupBoxTarifs.Controls)
             {
-                var résultatTest = objetRegEx.Match(c.Text);
-                if (c is TextBox && (!résultatTest.Success || c.Text == ""))
+                if (c.Text == "")
                 {
-                    errorProvider.SetError(c, "Champ invalide");
                     error = true;
                 }
             }

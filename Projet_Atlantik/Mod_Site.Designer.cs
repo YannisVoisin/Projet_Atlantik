@@ -145,6 +145,7 @@
             this.textBoxMel.Name = "textBoxMel";
             this.textBoxMel.Size = new System.Drawing.Size(126, 22);
             this.textBoxMel.TabIndex = 2;
+            this.textBoxMel.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxMel_Validating);
             // 
             // labelMel
             // 

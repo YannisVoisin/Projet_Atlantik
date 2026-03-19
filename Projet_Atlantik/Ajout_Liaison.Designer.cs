@@ -109,6 +109,7 @@
             this.textBoxDistance.Name = "textBoxDistance";
             this.textBoxDistance.Size = new System.Drawing.Size(85, 22);
             this.textBoxDistance.TabIndex = 7;
+            this.textBoxDistance.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxDistance_Validating);
             // 
             // buttonAjoutLiaison
             // 

@@ -52,6 +52,7 @@
             this.textBoxBateau.Name = "textBoxBateau";
             this.textBoxBateau.Size = new System.Drawing.Size(145, 22);
             this.textBoxBateau.TabIndex = 1;
+            this.textBoxBateau.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxBateau_Validating);
             // 
             // groupBoxBateau
             // 

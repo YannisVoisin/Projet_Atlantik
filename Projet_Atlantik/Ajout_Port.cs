@@ -19,7 +19,7 @@ namespace Projet_Atlantik
             InitializeComponent();
         }
 
-        private void buttonAjoutPort_Click(object sender, EventArgs e)
+        private void textBoxPort_Validating(object sender, CancelEventArgs e)
         {
             var objetRegEx = new Regex("^[a-zA-Zéèêëçàâôù ûïî]*$");
             // Nombre : ^[0-9]*$
@@ -27,12 +27,25 @@ namespace Projet_Atlantik
             // Alphabétique (avec accent) : ^[a-zA-Zéèêëçàâôù ûïî]*$
 
             var résultatTest = objetRegEx.Match(textBoxPort.Text);
-            if (!résultatTest.Success)
+            if (!résultatTest.Success || textBoxPort.Text == "")
             {
                 // KO : Fond de la zone de saisie passe en rouge
-                errorProvider.SetError(this.textBoxPort, "Nom invalide");
+                textBoxPort.BackColor = Color.Red;
+                e.Cancel = true;
+                errorProvider.SetError(textBoxPort, "Nom invalide");
             }
             else
+            {
+                // OK : Fond de la zone de saisie passe en vert
+                textBoxPort.BackColor = Color.Green;
+                errorProvider.Clear();
+                e.Cancel = false;
+            }
+        }
+
+        private void buttonAjoutPort_Click(object sender, EventArgs e)
+        {
+            if (textBoxPort.BackColor != Color.Red)
             {
                 errorProvider.Clear();
                 // OK : Fond de la zone de saisie passe en vert

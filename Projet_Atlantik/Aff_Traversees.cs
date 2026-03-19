@@ -227,11 +227,10 @@ namespace Projet_Atlantik
 
         private void buttonAffTraversees_Click(object sender, EventArgs e)
         {
-            var objetRegEx = new Regex("^[0-9-/]*$");
-            var résultatTest = objetRegEx.Match(dateJour.Text);
-            if (comboBoxLiaison.SelectedItem != null && résultatTest.Success)
+            if (comboBoxLiaison.SelectedItem != null)
             {
                 listViewTraversees.Items.Clear();
+                listViewTraversees.Columns.Clear();
                 int i = 0;
                 int j = 0;
                 listViewTraversees.View = View.Details;
