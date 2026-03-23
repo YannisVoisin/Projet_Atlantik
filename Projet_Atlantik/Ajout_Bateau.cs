@@ -72,14 +72,12 @@ namespace Projet_Atlantik
             if (((TextBox)(sender)) is TextBox && (!résultatTestControls.Success || ((TextBox)(sender)).Text == ""))
             {
                 ((TextBox)(sender)).BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
             }
             else
             {
                 ((TextBox)(sender)).BackColor = Color.Green;
                 errorProvider.Clear();
-                e.Cancel = false;
             }
         }
 
@@ -93,7 +91,7 @@ namespace Projet_Atlantik
                     error = true;
                 }
             }
-            if (error == false && textBoxBateau != null) 
+            if (error == false && textBoxBateau.Text != "") 
             {
                 MySqlConnection maCnx; // ! déclaration avant le bloc Try
                 maCnx = new MySqlConnection("server=localhost;user=root;database=Atlantik;port=3306;password=postgresql");
@@ -167,14 +165,12 @@ namespace Projet_Atlantik
             if (!résultatTest.Success || textBoxBateau.Text == "")
             {
                 textBoxBateau.BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(textBoxBateau, "Nom invalide");
             }
             else
             {
                 textBoxBateau.BackColor = Color.Green;
                 errorProvider.Clear();
-                e.Cancel = false;
             }
         }
     }

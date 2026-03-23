@@ -116,7 +116,6 @@
             this.heurDepart.Name = "heurDepart";
             this.heurDepart.Size = new System.Drawing.Size(91, 22);
             this.heurDepart.TabIndex = 16;
-            this.heurDepart.Validating += new System.ComponentModel.CancelEventHandler(this.heurDepart_Validating);
             // 
             // heurArrivee
             // 
@@ -125,7 +124,6 @@
             this.heurArrivee.Name = "heurArrivee";
             this.heurArrivee.Size = new System.Drawing.Size(91, 22);
             this.heurArrivee.TabIndex = 17;
-            this.heurArrivee.Validating += new System.ComponentModel.CancelEventHandler(this.heurArrivee_Validating);
             // 
             // dateDepart
             // 
@@ -134,7 +132,6 @@
             this.dateDepart.Name = "dateDepart";
             this.dateDepart.Size = new System.Drawing.Size(92, 22);
             this.dateDepart.TabIndex = 19;
-            this.dateDepart.Validating += new System.ComponentModel.CancelEventHandler(this.dateDepart_Validating);
             // 
             // dateArrivee
             // 
@@ -143,7 +140,6 @@
             this.dateArrivee.Name = "dateArrivee";
             this.dateArrivee.Size = new System.Drawing.Size(92, 22);
             this.dateArrivee.TabIndex = 20;
-            this.dateArrivee.Validating += new System.ComponentModel.CancelEventHandler(this.dateArrivee_Validating);
             // 
             // comboBoxBateau
             // 

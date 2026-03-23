@@ -103,14 +103,12 @@ namespace Projet_Atlantik
             if (((TextBox)(sender)) is TextBox && (!résultatTestControls.Success || ((TextBox)(sender)).Text == ""))
             {
                 ((TextBox)(sender)).BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
             }
             else
             {
                 ((TextBox)(sender)).BackColor = Color.Green;
                 errorProvider.Clear();
-                e.Cancel = false;
             }
         }
 

@@ -75,7 +75,6 @@ namespace Projet_Atlantik
             {
                 // KO : Fond de la zone de saisie passe en rouge
                 textBoxDistance.BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(textBoxDistance, "Nom invalide");
             }
             else

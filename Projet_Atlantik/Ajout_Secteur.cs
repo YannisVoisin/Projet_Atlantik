@@ -66,7 +66,6 @@ namespace Projet_Atlantik
             {
                 // KO : Fond de la zone de saisie passe en rouge
                 textBoxSecteur.BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(textBoxSecteur, "Nom invalide");
             }
             else
@@ -74,7 +73,6 @@ namespace Projet_Atlantik
                 // OK : Fond de la zone de saisie passe en vert
                 textBoxSecteur.BackColor = Color.Green;
                 errorProvider.Clear();
-                e.Cancel = false;
             }
         }
     }

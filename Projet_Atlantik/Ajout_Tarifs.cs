@@ -89,7 +89,6 @@ namespace Projet_Atlantik
             if (((TextBox)(sender)) is TextBox && (!résultatTest.Success || ((TextBox)(sender)).Text == ""))
             {
                 ((TextBox)(sender)).BackColor = Color.Red;
-                e.Cancel = true;
                 errorProvider.SetError(((TextBox)(sender)), "Champ invalide");
                     
             }
@@ -97,7 +96,6 @@ namespace Projet_Atlantik
             {
                 ((TextBox)(sender)).BackColor = Color.Green;
                 errorProvider.Clear();
-                e.Cancel = false;
             }
         }
         private void listBoxSecteurs_SelectedIndexChanged(object sender, EventArgs e)
